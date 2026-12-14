@@ -11,7 +11,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "generate-types": "wrangler types",
-    "deploy": "cf deploy"
+    "deploy": "cf deploy --prebuilt"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",
