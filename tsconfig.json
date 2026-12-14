@@ -3,6 +3,13 @@
   "compilerOptions": {
     "jsxImportSource": "astro"
   },
-  "include": [".astro/types.d.ts", "src/**/*", "worker-configuration.d.ts"],
-  "exclude": ["dist"]
+  "include": [
+    ".astro/types.d.ts",
+    "src/**/*",
+    "worker-configuration.d.ts",
+    "./.cloudflare/types/index.d.ts"
+  ],
+  "exclude": [
+    "dist"
+  ]
 }
