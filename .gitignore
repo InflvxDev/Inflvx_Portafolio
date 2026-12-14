@@ -29,3 +29,16 @@ pnpm-debug.log*
 !.dev.vars.example
 !.env.example
 .cloudflare/
+
+# impeccable: artefactos de trabajo (se conservan PRODUCT.md, DESIGN.md,
+# .impeccable/design.json, .impeccable/config.json y .impeccable/surfaces/)
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/critique/
+.impeccable/audit/
+.impeccable/hook.cache.json
+.impeccable/config.local.json
+
+# Claude Code: skill instalada y ajustes locales
+.claude/

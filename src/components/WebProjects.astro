@@ -1,0 +1,120 @@
+---
+import Icon from './Icon.astro';
+import { projects, projectGroups } from '../data/projects.js';
+
+// Forma de cada tarjeta: grande (protagonista del grupo), fila (al lado) o mosaico.
+const shape: Record<string, 'big' | 'row' | 'tile'> = {
+  hokoku: 'big', bloodshot: 'row', jkanshi: 'row',
+  elitecraft: 'big', chusen: 'row', kenwa: 'row',
+  asmuycava: 'tile', gneis: 'tile', eotia: 'tile', selenium: 'tile',
+};
+---
+
+<section id="proyectos" class="section only-web" aria-labelledby="proyectos-title">
+  <h2 id="proyectos-title" class="section__title">Proyectos</h2>
+
+  {projectGroups.map((group) => {
+    const items = projects.filter((p) => p.group === group.id);
+    return (
+      <div class="group">
+        <div class="group__head">
+          <h3>{group.title}</h3>
+          <p>{group.note}</p>
+        </div>
+        <div class="bento">
+          {items.map((p) => {
+            const kind = shape[p.id] ?? 'tile';
+            const n = p.images.length;
+            return (
+              <article id={`p-${p.id}`} class:list={['cell', 'pj', `pj--${kind}`, 'rise']} aria-labelledby={`p-${p.id}-title`}>
+                <button class="pj__shot" type="button" data-open-gallery={p.id} aria-label={`Ver ${n === 1 ? 'la pantalla' : `${n} pantallas`} de ${p.title}`}>
+                  <img src={p.images[0].src} alt="" width="1920" height="951" loading="lazy" decoding="async" style={`object-position: ${p.coverPosition}`} />
+                  <span class="pj__count" aria-hidden="true"><Icon name="images" />{n}</span>
+                </button>
+                <div class="pj__body">
+                  <div class="pj__title">
+                    <h4 id={`p-${p.id}-title`}>{p.title}</h4>
+                    {p.isNew && <span class="seal">Nuevo</span>}
+                  </div>
+                  <p class="pj__meta">{[p.platform, ...p.tags.filter((t) => t !== p.platform)].join(' · ')}</p>
+                  {kind !== 'tile' && <p class="pj__desc">{p.description}</p>}
+                  <div class="pj__links">
+                    {p.web && (
+                      <a href={p.web} target="_blank" rel="noopener"><Icon name="arrow" />Visitar<span class="sr-only"> {p.title} (abre en otra pestaña)</span></a>
+                    )}
+                    {p.repo && (
+                      <a href={p.repo} target="_blank" rel="noopener"><Icon name="code" />Código<span class="sr-only"> de {p.title} (abre en otra pestaña)</span></a>
+                    )}
+                    {group.id === 'ohi' && <span class="pj__private"><Icon name="lock" />Código privado</span>}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    );
+  })}
+</section>
+
+<style>
+  .section { padding-top: clamp(48px, 6vw, 80px); }
+  .section__title { font-size: clamp(1.6rem, 2.6vw, 2.2rem); color: var(--rim); margin-bottom: 16px; }
+  .group + .group { margin-top: clamp(28px, 3vw, 40px); }
+  .group__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; }
+  .group__head h3 { font-size: 1rem; color: var(--ink); }
+  .group__head h3::before { content: "## " / ""; color: var(--rim-soft); }
+  .group__head p { color: var(--ink-2); font-size: 0.875rem; }
+
+  /* Tarjeta: la captura manda; el texto es una barra corta. */
+  .pj { padding: 8px; display: flex; gap: 14px; }
+  .pj:hover { border-color: var(--rim); }
+  .pj__shot {
+    position: relative; display: block; padding: 0; border: 1px solid var(--rim-soft);
+    border-radius: 6px; overflow: hidden; background: var(--ground); cursor: zoom-in;
+  }
+  .pj__shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
+  .pj:hover .pj__shot img { transform: scale(1.04); }
+  .pj__count {
+    position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 5px;
+    font: 600 0.75rem/1 var(--font-mono); padding: 0.4em 0.55em; border-radius: 4px;
+    background: var(--ink); color: var(--porcelain);
+    transform: translateY(4px); opacity: 0.88; transition: transform 250ms var(--ease-out), opacity 250ms;
+  }
+  .pj__count :global(svg) { width: 13px; height: 13px; }
+  .pj:hover .pj__count, .pj__shot:focus-visible .pj__count { transform: none; opacity: 1; }
+
+  .pj__body { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 6px 6px 4px; }
+  .pj__title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pj h4 { font: 700 1.05rem/1.2 var(--font-display); letter-spacing: -0.02em; margin: 0; }
+  .pj__meta { font: 500 0.75rem/1.5 var(--font-mono); color: var(--rim); }
+  .pj__desc { font-size: 0.875rem; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pj__links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: auto; padding-top: 4px; }
+  .pj__links a, .pj__private { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; font: 600 0.8125rem/1 var(--font-mono); color: var(--ink); text-decoration: none; }
+  .pj__links a:hover { color: var(--rim); text-decoration: underline; }
+  .pj__links :global(svg) { width: 14px; height: 14px; }
+  .pj__private { color: var(--ink-2); font-weight: 500; }
+
+  /* Grande: protagonista del grupo, ocupa dos filas. */
+  .pj--big { grid-column: span 6; grid-row: span 2; flex-direction: column; }
+  .pj--big .pj__shot { flex: 1; min-height: 240px; }
+  .pj--big h4 { font-size: 1.3rem; }
+  /* Fila: captura a la izquierda, barra a la derecha. */
+  .pj--row { grid-column: span 6; }
+  .pj--row .pj__shot { flex: 0 0 46%; aspect-ratio: 16 / 10; align-self: stretch; }
+  /* Mosaico: compacto, sin descripción. */
+  .pj--tile { grid-column: span 3; flex-direction: column; gap: 8px; }
+  .pj--tile .pj__shot { aspect-ratio: 16 / 10; }
+
+  @media (max-width: 1100px) {
+    .pj--tile { grid-column: span 6; }
+  }
+  @media (max-width: 900px) {
+    .pj--big, .pj--row { grid-column: span 6; grid-row: auto; }
+    .pj--tile { grid-column: span 3; }
+  }
+  @media (max-width: 600px) {
+    .pj--row { flex-direction: column; }
+    .pj--row .pj__shot { flex: none; }
+  }
+</style>

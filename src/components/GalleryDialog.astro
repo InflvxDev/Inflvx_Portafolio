@@ -1,0 +1,124 @@
+---
+import Icon from './Icon.astro';
+import { projects } from '../data/projects.js';
+
+const data = Object.fromEntries(
+  projects.map((p) => [p.id, { title: p.title, description: p.description, tags: p.tags, images: p.images, web: p.web ?? null, repo: p.repo ?? null, private: p.group === 'ohi' }]),
+);
+---
+
+<!-- Visor de pantallas: ocupa la ventana y nunca hace scroll por dentro.
+     Escritorio: imagen a la izquierda, ficha a la derecha. Móvil: apilado. -->
+<dialog class="gallery" aria-labelledby="gallery-title">
+  <div class="gx">
+    <div class="gx__stage" data-g-stage>
+      <figure class="gx__figure">
+        <img data-g-img alt="" />
+        <figcaption class="gx__caption" data-g-caption></figcaption>
+      </figure>
+      <button class="gx__nav gx__nav--prev" type="button" data-g-prev aria-label="Pantalla anterior"><Icon name="prev" /></button>
+      <button class="gx__nav gx__nav--next" type="button" data-g-next aria-label="Pantalla siguiente"><Icon name="next" /></button>
+    </div>
+
+    <aside class="gx__side">
+      <header class="gx__head">
+        <div class="gx__titles">
+          <p class="gx__count tabular" aria-live="polite" data-g-count></p>
+          <h2 id="gallery-title" data-g-title></h2>
+        </div>
+        <button class="gx__close" type="button" data-g-close aria-label="Cerrar galería" autofocus><Icon name="close" /></button>
+      </header>
+      <p class="gx__desc" data-g-desc></p>
+      <ul class="chips gx__tags" role="list" data-g-tags></ul>
+      <div class="gx__links" data-g-links></div>
+      <div class="gx__thumbs" data-g-thumbs role="group" aria-label="Pantallas"></div>
+    </aside>
+  </div>
+</dialog>
+
+<script type="application/json" id="gallery-data" set:html={JSON.stringify(data)} />
+
+<style>
+  .gallery {
+    width: min(1440px, calc(100vw - 48px));
+    height: min(920px, calc(100dvh - 48px));
+    max-width: none; max-height: none; margin: auto; inset: 0;
+    padding: 0; overflow: hidden;
+    border: 1.5px solid var(--rim); border-radius: var(--radius);
+    background: var(--porcelain); color: var(--ink);
+  }
+  .gallery::backdrop { background: color-mix(in srgb, #0a1530 80%, transparent); backdrop-filter: blur(3px); }
+  :global(html[data-mode="games"]) .gallery { border-radius: 0; }
+
+  .gx { display: grid; grid-template-columns: minmax(0, 1fr) 340px; height: 100%; }
+
+  /* Escenario: la imagen cabe entera, sin recorte ni scroll. */
+  .gx__stage { position: relative; min-height: 0; background: #0f1c3f; display: grid; }
+  .gx__figure { margin: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: 28px 72px 0; }
+  .gx__figure img { width: 100%; height: 100%; min-height: 0; object-fit: contain; border-radius: 4px; }
+  .gx__caption { padding: 12px 0 16px; text-align: center; font: 500 0.8125rem/1.4 var(--font-mono); color: #c9d8f1; }
+  .gx__nav {
+    position: absolute; top: 50%; translate: 0 -50%;
+    width: 44px; height: 44px; display: grid; place-items: center;
+    border-radius: var(--radius-sm); border: 1px solid #3b5282; cursor: pointer;
+    background: #13254d; color: #fff; transition: background-color 160ms, border-color 160ms;
+  }
+  .gx__nav:hover { background: var(--rim); border-color: #a9d4ee; }
+  .gx__nav :global(svg) { width: 22px; height: 22px; }
+  .gx__nav--prev { left: 16px; }
+  .gx__nav--next { right: 16px; }
+  .gx__nav[hidden] { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .gx__figure img.is-changing { animation: gx-swap 260ms var(--ease-out); }
+  }
+  @keyframes gx-swap { from { opacity: 0.2; transform: scale(0.985); } }
+
+  /* Ficha */
+  .gx__side { display: flex; flex-direction: column; gap: 14px; min-height: 0; padding: 22px; border-left: 1px solid var(--rim-soft); }
+  .gx__head { display: flex; align-items: flex-start; gap: 12px; }
+  .gx__titles { flex: 1; min-width: 0; display: grid; gap: 4px; }
+  .gx__count { font: 600 0.75rem/1 var(--font-mono); color: var(--ink-2); min-height: 1em; }
+  .gx__head h2 { font-size: 1.35rem; color: var(--rim); }
+  .gx__close { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: var(--radius-sm); border: 1px solid var(--rim-soft); background: var(--porcelain); color: var(--ink); cursor: pointer; }
+  .gx__close:hover { border-color: var(--rim); }
+  .gx__close :global(svg) { width: 20px; height: 20px; }
+  .gx__desc { font-size: 0.9375rem; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+  .gx__links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gx__links :global(.chip) { white-space: normal; line-height: 1.35; }
+
+  .gx__thumbs { margin-top: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .gx__thumbs :global(button) {
+    position: relative; padding: 0; aspect-ratio: 16 / 10; border-radius: 4px; overflow: hidden; cursor: pointer;
+    border: 1.5px solid var(--rim-soft); background: var(--ground); opacity: 0.7; transition: opacity 160ms, border-color 160ms;
+  }
+  .gx__thumbs :global(button:hover) { opacity: 1; }
+  .gx__thumbs :global(button[aria-current="true"]) { border-color: var(--rim); opacity: 1; box-shadow: inset 0 0 0 2px var(--porcelain); }
+  .gx__thumbs :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .gx__thumbs[hidden] { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .gallery[open] { animation: g-in 300ms var(--ease-out); }
+    .gallery[open]::backdrop { animation: g-fade 300ms ease-out; }
+  }
+  @keyframes g-in { from { opacity: 0; transform: translateY(12px) scale(0.985); } }
+  @keyframes g-fade { from { opacity: 0; } }
+
+  /* Móvil y tablet: pantalla completa y apilado. La ficha se reparte alrededor de la imagen. */
+  @media (max-width: 860px) {
+    .gallery { width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
+    .gx { display: flex; flex-direction: column; }
+    .gx__side { display: contents; }
+    .gx__head { order: 0; padding: 12px 14px; border-bottom: 1px solid var(--rim-soft); align-items: center; }
+    .gx__stage { order: 1; flex: 1; }
+    .gx__figure { padding: 12px 12px 0; }
+    .gx__nav { top: auto; bottom: 10px; translate: none; width: 40px; height: 40px; }
+    .gx__nav--prev { left: 10px; }
+    .gx__nav--next { right: 10px; }
+    .gx__caption { padding: 10px 56px 14px; }
+    .gx__thumbs { order: 2; margin: 0; padding: 10px 14px 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .gx__thumbs :global(button) { flex: 0 0 72px; }
+    .gx__desc { order: 3; padding: 10px 14px 0; -webkit-line-clamp: 3; font-size: 0.875rem; }
+    .gx__tags { order: 4; padding: 8px 14px 0; flex-wrap: nowrap; overflow: hidden; }
+    .gx__links { order: 5; padding: 10px 14px 14px; }
+  }
+</style>

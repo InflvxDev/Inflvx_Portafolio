@@ -1,0 +1,94 @@
+---
+import Icon from './Icon.astro';
+import { games } from '../data/games.js';
+import { siteConfig } from '../data/site.config.js';
+
+const feature = games[0];
+const stats = games.find((g) => g.id === 'statscraft');
+const wear = games.find((g) => g.id === 'wearbound');
+---
+
+<section id="inicio-juegos" class="ghero only-games" aria-labelledby="ghero-title">
+  <div class="bento">
+    <div class="cell ghero-intro print-in" style="--i:0">
+      <h1 id="ghero-title">Aprendo a crear juegos, un mod a la vez.</h1>
+      <p class="ghero-intro__value">
+        Datapacks y resource packs para Minecraft Java 26.4: progresión, rankings y secretos para servidores SMP.
+        Aún no tengo experiencia profesional haciendo juegos; esto es lo que he construido aprendiendo, con lógica en mcfunction, scripts de Python y pixel art propio.
+      </p>
+      <div class="ghero-intro__actions">
+        <a class="btn" href="#mods">Ver los mods</a>
+        <a class="btn btn--ghost" href={siteConfig.social.github} target="_blank" rel="noopener"><Icon name="github" />GitHub<span class="sr-only"> (abre en otra pestaña)</span></a>
+      </div>
+    </div>
+
+    <article class="cell cell--field cell--wave ghero-feature print-in" style="--i:1" aria-labelledby="ghero-feature-title">
+      <div class="ghero-feature__head">
+        <img class="pixel ghero-feature__icon" src={feature.icon} alt="" width="64" height="64" />
+        <div>
+          <h2 id="ghero-feature-title">{feature.title}</h2>
+          <p>{feature.kind}</p>
+        </div>
+      </div>
+      <div class="ghero-feature__art">
+        <img class="pixel" src="/games/secretmilestones-texturas.webp" alt="Las 24 recompensas de Secret-Milestones: a la izquierda el objeto original y a la derecha su textura nueva" width="1144" height="948" />
+      </div>
+      <ul class="facts" role="list">
+        {feature.facts.map((f) => <li><b class="tabular">{f.value}</b> {f.label}</li>)}
+      </ul>
+    </article>
+
+    {[stats, wear].map((g, n) => g && (
+      <article class="cell ghero-mini print-in" style={`--i:${n + 2}`} aria-labelledby={`ghero-${g.id}`}>
+        <img class="pixel" src={g.icon} alt="" width="64" height="64" loading="lazy" />
+        <div>
+          <h2 id={`ghero-${g.id}`}>{g.title}</h2>
+          {g.facts[0] && <p><b class="tabular">{g.facts[0].value}</b> {g.facts[0].label}</p>}
+        </div>
+      </article>
+    ))}
+
+    <a class="cell cell--ghost ghero-ghost print-in" style="--i:4" href="#aprendiendo">
+      <span class="ghero-ghost__big">Lo que estoy aprendiendo</span>
+      <span class="ghero-ghost__label">mcfunction · menús · Python · pixel art</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .ghero { padding-top: clamp(16px, 2.5vw, 28px); }
+  .ghero-intro { grid-column: span 7; grid-row: span 2; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+
+  .ghero-intro h1 { font-size: clamp(2.25rem, 4.6vw, 4rem); color: var(--ink); }
+  .ghero-intro__value { color: var(--ink-2); max-width: 54ch; }
+  .ghero-intro__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .ghero-feature { grid-column: span 5; grid-row: span 2; display: flex; flex-direction: column; gap: 16px; }
+  .ghero-feature__head { display: flex; gap: 14px; align-items: center; }
+  .ghero-feature__head h2 { font-size: 1.75rem; }
+  .ghero-feature__head p { color: var(--field-ink-2); font-size: 0.95rem; }
+  .ghero-feature__icon { width: 64px; height: 64px; flex: none; }
+  .ghero-feature__art { flex: 1; min-height: 180px; background: #8b8b8b; display: grid; place-items: center; overflow: hidden; }
+  .ghero-feature__art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .facts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--field-ink-2); }
+  .facts b { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; color: var(--accent); margin-right: 4px; }
+
+  .ghero-mini { grid-column: span 4; display: flex; gap: 14px; align-items: center; }
+  .ghero-mini img { width: 56px; height: 56px; flex: none; }
+  .ghero-mini h2 { font-size: 1.3rem; }
+  .ghero-mini p { color: var(--ink-2); font-size: 0.95rem; }
+  .ghero-mini b { font-family: var(--font-display); font-weight: 400; color: var(--accent); }
+
+  .ghero-ghost { grid-column: span 4; display: grid; align-content: center; gap: 4px; text-decoration: none; }
+  .ghero-ghost__big { font-family: var(--font-display); font-size: 1.25rem; }
+  .ghero-ghost__label { color: var(--ink-2); font-size: 0.9rem; }
+  .ghero-ghost:hover { outline-color: var(--sky) !important; }
+
+  :global(.pixel) { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+  @media (max-width: 900px) {
+    .ghero-intro, .ghero-feature { grid-column: span 6; grid-row: auto; }
+    .ghero-intro { min-height: 0; }
+    .ghero-mini, .ghero-ghost { grid-column: span 3; }
+  }
+</style>

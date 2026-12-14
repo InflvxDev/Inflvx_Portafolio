@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/GalleryDialog.astro"
+        ],
+        "createdAt": "2026-12-14T15:59:23.353Z",
+        "reason": "The gallery <img> lives in a closed <dialog>; JS sets its src before showModal(), so it never renders empty."
+      }
+    ]
+  }
+}

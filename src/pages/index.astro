@@ -1,11 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { projects } from '../data/projects';
-import { experience } from '../data/experience';
-import HeroSection from '../components/HeroSection.astro';
-import ExperienceSection from '../components/ExperienceSection.astro';
-import ProjectSection from '../components/ProjectSection.astro';
-import ContactSection from '../components/ContactSection.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import WebHero from '../components/WebHero.astro';
+import GamesHero from '../components/GamesHero.astro';
+import WebProjects from '../components/WebProjects.astro';
+import GamesProjects from '../components/GamesProjects.astro';
+import Trajectory from '../components/Trajectory.astro';
+import Learning from '../components/Learning.astro';
+import Contact from '../components/Contact.astro';
+import GalleryDialog from '../components/GalleryDialog.astro';
 import { siteConfig } from '../data/site.config.js';
 
 const personSchema = {
@@ -13,13 +16,10 @@ const personSchema = {
   '@type': 'Person',
   name: siteConfig.name,
   url: siteConfig.siteUrl,
-  jobTitle: 'Ingeniero de Sistemas, Desarrollador Web y Analista de Datos',
-  description: 'Ingeniero de Sistemas de Colombia especialista en desarrollo web, mobile y análisis de datos.',
+  jobTitle: 'Ingeniero de Sistemas, desarrollador y analista de datos',
+  description: 'Ingeniero de Sistemas de Colombia: desarrollo web, escritorio y móvil, y análisis de datos.',
   nationality: 'CO',
-  sameAs: [
-    siteConfig.social.github,
-    siteConfig.social.linkedin,
-  ],
+  sameAs: [siteConfig.social.github, siteConfig.social.linkedin],
   knowsAbout: ['React', 'Astro', 'Flutter', 'Python', 'Next.js', 'Angular', 'C#', 'Java', 'SQL'],
 };
 
@@ -28,32 +28,38 @@ const websiteSchema = {
   '@type': 'WebSite',
   name: `${siteConfig.handle} — Portafolio`,
   url: siteConfig.siteUrl,
-  description: `Portafolio profesional de ${siteConfig.name}, Ingeniero de Sistemas y Desarrollador.`,
-  author: {
-    '@type': 'Person',
-    name: siteConfig.name,
-  },
+  description: `Portafolio profesional de ${siteConfig.name}, Ingeniero de Sistemas y desarrollador.`,
+  author: { '@type': 'Person', name: siteConfig.name },
 };
 ---
 
 <Layout
-	title="Sebastian Ochoa Rangel | Desarrollador Web, Móvil y Datos"
-	description="Portafolio de Sebastian Ochoa Rangel, Ingeniero de Sistemas. Desarrollo web y móvil con React, Astro y Flutter. Análisis de datos con Python y SQL. Soluciones digitales desde Colombia."
-	keywords="Sebastian Ochoa Rangel, InflvxDev, desarrollador web Colombia, ingeniero de sistemas, portafolio, React, Astro, Flutter, Python, desarrollo móvil, análisis de datos"
+	title="Sebastian Ochoa Rangel | Desarrollador web, escritorio y móvil"
+	description="Portafolio de Sebastian Ochoa Rangel, Ingeniero de Sistemas en Colombia. Sistemas en producción para una clínica, apps web y móviles con Astro, React y Flutter, y mods de Minecraft hechos para aprender."
+	keywords="Sebastian Ochoa Rangel, InflvxDev, desarrollador web Colombia, ingeniero de sistemas, portafolio, React, Astro, Flutter, Python, desarrollo móvil, análisis de datos, datapacks Minecraft"
 >
 	<script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 	<script is:inline type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
-	<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-4">
-		<HeroSection
-			title="Sebastian Ochoa Rangel"
-			subtitle="Ingeniero de Sistemas, Desarrollador y Analista de datos."
-			buttonText="Contáctame"
-		/>
 
-		<ExperienceSection experience={experience} />
-
-		<ProjectSection projects={projects} />
-
-		<ContactSection />
-	</div>
+	<a class="skip" href="#contenido">Saltar al contenido</a>
+	<SiteHeader />
+	<main id="contenido" class="page">
+		<WebHero />
+		<GamesHero />
+		<Trajectory />
+		<WebProjects />
+		<GamesProjects />
+		<Learning />
+		<Contact />
+	</main>
+	<GalleryDialog />
 </Layout>
+
+<script>
+	import '../scripts/site.ts';
+</script>
+
+<style>
+	.skip { position: absolute; left: 12px; top: -60px; z-index: 60; padding: 10px 14px; background: var(--rim); color: var(--porcelain); border-radius: 10px; font-weight: 700; }
+	.skip:focus { top: 12px; }
+</style>

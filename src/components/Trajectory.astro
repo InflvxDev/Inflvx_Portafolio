@@ -1,0 +1,111 @@
+---
+import { experience } from '../data/experience.js';
+import { projects } from '../data/projects.js';
+import { technologies } from '../data/technologies.js';
+
+const titleOf = (id?: string) => projects.find((p) => p.id === id)?.title;
+const iconOf = (name: string) => technologies.find((t) => t.name === name)?.svg;
+const MONTHS = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const monthNum = (m: string) => MONTHS.indexOf(m.toLowerCase()) + 1;
+// Igual que la versión anterior: de junio a diciembre son 6 meses.
+const duration = (e: (typeof experience)[number]) => {
+  const now = new Date();
+  const endY = e.end ? e.end.year : now.getFullYear();
+  const endM = e.end ? monthNum(e.end.month) : now.getMonth() + 1;
+  const total = Math.max(1, (endY - e.start.year) * 12 + (endM - monthNum(e.start.month)));
+  const y = Math.floor(total / 12), m = total % 12;
+  const ys = y ? (y === 1 ? '1 año' : `${y} años`) : '';
+  const ms = m ? (m === 1 ? '1 mes' : `${m} meses`) : '';
+  return [ys, ms].filter(Boolean).join(' y ');
+};
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const range = (e: (typeof experience)[number]) =>
+  `${cap(e.start.month).slice(0, 3)} ${e.start.year} — ${e.end ? `${cap(e.end.month).slice(0, 3)} ${e.end.year}` : 'hoy'}`;
+---
+
+<section id="trayectoria" class="section only-web" aria-labelledby="trayectoria-title">
+  <h2 id="trayectoria-title" class="section__title">Trayectoria</h2>
+
+  <ol class="bento jobs" role="list">
+    {experience.map((e) => (
+      <li class:list={['cell', 'job', 'rise', { 'job--current': !e.end }]}>
+        <header class="job__head">
+          <h3>{e.position}</h3>
+          <p class="job__org">{e.company}</p>
+          <p class="job__when tabular">
+            {!e.end && <span class="seal seal--live">Actual</span>}
+            {range(e)}
+            <span class="job__dur" data-since={!e.end ? `${e.start.year}-${monthNum(e.start.month)}` : undefined}>{duration(e)}</span>
+          </p>
+        </header>
+        <p class="job__desc">{e.description}</p>
+        <ul class="chips" role="list" aria-label="Tecnologías">
+          {e.technologies.map((t) => {
+            const svg = iconOf(t);
+            return <li class="chip">{svg && <span class="tech-icon" aria-hidden="true" set:html={svg} />}{t}</li>;
+          })}
+        </ul>
+        <details class="job__more">
+          <summary><span class="job__plus" aria-hidden="true"></span>Ver logros <span class="tabular">({e.achievements.length})</span> y herramientas</summary>
+          <ul class="job__wins" role="list">
+            {e.achievements.map((a) => (
+              <li>
+                {a.text}
+                {a.projectId && titleOf(a.projectId) && (
+                  <a class="job__link" href={`#p-${a.projectId}`}>→ {titleOf(a.projectId)}</a>
+                )}
+              </li>
+            ))}
+          </ul>
+          {e.tools && <p class="job__tools">{e.tools.join(' · ')}</p>}
+        </details>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .section { padding-top: clamp(48px, 6vw, 80px); }
+  .section__title { font-size: clamp(1.6rem, 2.6vw, 2.2rem); color: var(--rim); margin-bottom: 16px; }
+  .jobs { list-style: none; margin: 0; padding: 0; align-items: start; }
+  .job { display: flex; flex-direction: column; gap: 12px; }
+  .job--current { grid-column: span 7; }
+  .job:not(.job--current) { grid-column: span 5; }
+  .job__head { display: grid; gap: 4px; }
+  .job__dur { color: var(--rim); font-weight: 600; }
+  .job__dur::before { content: "· "; color: var(--ink-2); font-weight: 500; }
+  .job__when { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 500 0.75rem/1 var(--font-mono); color: var(--ink-2); margin-top: 6px; }
+  .job h3 { font-size: 1.2rem; }
+  .job__org { font-size: 0.9rem; font-weight: 700; color: var(--rim); }
+  .job__desc { color: var(--ink-2); font-size: 0.9375rem; max-width: 62ch; }
+  .tech-icon { display: inline-flex; width: 12px; height: 12px; }
+  .tech-icon :global(svg) { width: 100%; height: 100%; fill: currentColor; }
+
+  .job__more { margin-top: 4px; }
+  .job__more summary {
+    cursor: pointer; list-style: none; display: flex; gap: 10px; align-items: center;
+    min-height: 44px; padding: 6px 10px 6px 6px; border-radius: var(--radius-sm);
+    border: 1px solid var(--rim-soft); background: color-mix(in srgb, var(--rim) 4%, var(--porcelain));
+    font: 600 0.8125rem/1.3 var(--font-mono); color: var(--rim);
+    transition: border-color 160ms, background-color 160ms;
+  }
+  .job__more summary:hover { border-color: var(--rim); background: color-mix(in srgb, var(--rim) 8%, var(--porcelain)); }
+  .job__more summary::-webkit-details-marker { display: none; }
+  .job__plus { position: relative; flex: none; width: 30px; height: 30px; border-radius: 4px; background: var(--rim); }
+  .job__plus::before, .job__plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; background: var(--porcelain); transition: transform 240ms var(--ease-out); }
+  .job__plus::after { transform: rotate(90deg); }
+  .job__more[open] .job__plus::after { transform: rotate(0deg); }
+  .job__wins { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 0.9rem; color: var(--ink-2); }
+  .job__wins li { padding-left: 14px; position: relative; }
+  .job__wins li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 6px; height: 1.5px; background: var(--rim); }
+  .job__link { margin-left: 6px; font: 600 0.8rem/1 var(--font-mono); color: var(--rim); white-space: nowrap; }
+  .job__tools { margin-top: 10px; font: 500 0.75rem/1.5 var(--font-mono); color: var(--ink-2); }
+  @media (prefers-reduced-motion: no-preference) {
+    .job__more[open] .job__wins { animation: open-in 320ms var(--ease-out); }
+  }
+  @keyframes open-in { from { opacity: 0; transform: translateY(-4px); } }
+
+  @media (max-width: 900px) {
+    .job--current, .job:not(.job--current) { grid-column: span 6; }
+  }
+</style>

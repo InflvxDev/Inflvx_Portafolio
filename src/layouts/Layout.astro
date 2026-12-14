@@ -1,12 +1,6 @@
 ---
 // src/layouts/Layout.astro
-import '@fontsource-variable/inter';
-import _interFontUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-const interFontUrl = _interFontUrl as unknown as string;
 import '../styles/global.css';
-import ScrollToTopButton from '../components/ScrollToTopButton.astro';
-import Footer from '../components/Footer.astro';
-import ProjectModal from '../components/ProjectModal.astro';
 import SEO from '../components/SEO.astro';
 
 interface Props {
@@ -21,54 +15,32 @@ const { title, description, image, type, keywords } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es" class="">
+<html lang="es">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/webp" href="/favicon.webp" />
 		<meta name="generator" content={Astro.generator} />
-		<link rel="preload" href={interFontUrl} as="font" type="font/woff2" crossorigin />
-		<!-- SEO centralizado -->
-		<SEO
-			title={title}
-			description={description}
-			image={image}
-			type={type}
-			keywords={keywords}
-		/>
-
+		<meta name="theme-color" content="#eef3f9" />
+		<link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/zen-kaku-gothic-new-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+		<!-- Modo (Web / Juegos) antes de pintar: URL ?modo=juegos, luego lo guardado. Sin JS se queda en Web. -->
+		<script is:inline>
+			(function () {
+				var d = document.documentElement;
+				d.classList.add('js');
+				var mode = 'web';
+				try {
+					var q = new URLSearchParams(location.search).get('modo');
+					if (q === 'juegos' || q === 'web') mode = q === 'juegos' ? 'games' : 'web';
+					else if (localStorage.getItem('inflvx-mode') === 'games') mode = 'games';
+				} catch (e) {}
+				if (mode === 'games') d.setAttribute('data-mode', 'games');
+			})();
+		</script>
+		<SEO title={title} description={description} image={image} type={type} keywords={keywords} />
 	</head>
-	<body class="bg-background min-h-screen">
-		<main>
-			<slot />
-		</main>
-		
-		<!-- Componentes -->
-		<ScrollToTopButton />
-		<Footer />
-		<ProjectModal />
+	<body>
+		<slot />
 	</body>
-
-	<!-- IntersectionObserver: activa animate-in solo al entrar al viewport -->
-	<script is:inline>
-		(function () {
-			const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-			if (prefersReduced) {
-				document.querySelectorAll('.animate-in').forEach(el => el.classList.add('in-view'));
-				return;
-			}
-			const observer = new IntersectionObserver(
-				entries => {
-					entries.forEach(entry => {
-						if (entry.isIntersecting) {
-							entry.target.classList.add('in-view');
-							observer.unobserve(entry.target);
-						}
-					});
-				},
-				{ threshold: 0.1 }
-			);
-			document.querySelectorAll('.animate-in').forEach(el => observer.observe(el));
-		})();
-	</script>
 </html>

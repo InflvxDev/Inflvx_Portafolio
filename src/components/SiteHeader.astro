@@ -1,0 +1,110 @@
+---
+import Icon from './Icon.astro';
+
+const webNav = [
+  { label: 'Trayectoria', href: '#trayectoria' },
+  { label: 'Proyectos', href: '#proyectos' },
+  { label: 'Contacto', href: '#contacto' },
+];
+const gamesNav = [
+  { label: 'Mods y Datapacks', href: '#mods' },
+  { label: 'Aprendiendo', href: '#aprendiendo' },
+  { label: 'Contacto', href: '#contacto' },
+];
+---
+
+<header class="site-header">
+  <div class="site-header__bar">
+    <a class="wordmark" href="#contenido" aria-label="InflvxDev, volver al inicio">
+      <span class="wordmark__name">Inflvx</span><span class="wordmark__tag">Dev</span>
+    </a>
+
+    <nav class="site-nav only-web" aria-label="Secciones">
+      {webNav.map((l) => <a href={l.href} data-nav>{l.label}</a>)}
+    </nav>
+    <nav class="site-nav only-games" aria-label="Secciones">
+      {gamesNav.map((l) => <a href={l.href} data-nav>{l.label}</a>)}
+    </nav>
+
+    <div class="mode-switch" role="group" aria-label="Modo del portafolio">
+      <span class="mode-switch__thumb" aria-hidden="true"></span>
+      <button type="button" data-mode-btn="web" aria-pressed="true">
+        <Icon name="web" /><span>Web</span>
+      </button>
+      <button type="button" data-mode-btn="games" aria-pressed="false">
+        <Icon name="gamepad" /><span>Juegos</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 40;
+    padding: 10px clamp(14px, 3vw, 32px);
+    background: color-mix(in srgb, var(--ground) 88%, transparent);
+    backdrop-filter: saturate(1.2) blur(8px);
+    border-bottom: 1px solid color-mix(in srgb, var(--rim) 14%, transparent);
+  }
+  .site-header__bar { max-width: 1320px; margin: 0 auto; display: flex; align-items: center; gap: 20px; }
+  .wordmark { display: inline-flex; align-items: center; text-decoration: none; font: 800 1.15rem/1 var(--font-display); letter-spacing: -0.05em; color: var(--ink); }
+  .wordmark__name { display: inline-block; padding-right: 0.3em; }
+  .wordmark__tag {
+    display: inline-block; padding: 0.28em 0.38em 0.3em; border-radius: 4px;
+    background: var(--rim); color: var(--porcelain); letter-spacing: -0.02em;
+    transform: rotate(-4deg); transition: transform 260ms var(--ease-out);
+  }
+  .wordmark:hover .wordmark__tag { transform: rotate(3deg) translateY(-1px); }
+  .wordmark__name::first-letter { color: var(--rim); }
+  .site-nav { display: flex; gap: 4px; margin-left: auto; }
+  .site-nav a {
+    padding: 0.5em 0.75em; border-radius: var(--radius-sm); text-decoration: none;
+    font: 500 0.875rem/1.2 var(--font-mono); color: var(--ink-2);
+    transition: color 160ms, background-color 160ms;
+  }
+  .site-nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--rim) 8%, transparent); }
+  .site-nav a[aria-current="true"] { color: var(--ink); background: var(--porcelain); box-shadow: inset 0 -2px 0 var(--rim); border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+
+  .mode-switch {
+    position: relative; display: inline-grid; grid-template-columns: 1fr 1fr;
+    padding: 3px; border-radius: var(--radius-sm);
+    background: var(--porcelain); border: 1.5px solid var(--rim);
+    flex: none;
+  }
+  .mode-switch button {
+    position: relative; z-index: 1;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 36px; padding: 0 12px; border: 0; border-radius: 4px;
+    background: transparent; color: var(--ink-2);
+    font: 600 0.8125rem/1 var(--font-mono); cursor: pointer;
+    transition: color 200ms;
+  }
+  .mode-switch button svg { width: 20px; height: 20px; }
+  .mode-switch button[aria-pressed="true"] { color: var(--porcelain); }
+  .mode-switch__thumb {
+    position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px);
+    border-radius: 4px; background: var(--rim);
+    transition: transform 420ms var(--ease-out);
+  }
+  :global(html[data-mode="games"]) .mode-switch__thumb { transform: translateX(100%); background: var(--accent); }
+  :global(html[data-mode="games"]) .mode-switch button[aria-pressed="true"] { color: var(--accent-ink); }
+  :global(html[data-mode="games"]) .mode-switch,
+  :global(html[data-mode="games"]) .mode-switch__thumb,
+  :global(html[data-mode="games"]) .mode-switch button,
+  :global(html[data-mode="games"]) .site-nav a,
+  :global(html[data-mode="games"]) .wordmark__tag { border-radius: 0; }
+  :global(html[data-mode="games"]) .wordmark { font-weight: 400; letter-spacing: 0; }
+  :global(html[data-mode="games"]) .wordmark__tag { background: var(--accent); color: var(--accent-ink); transition-timing-function: steps(3); }
+  :global(html[data-mode="games"]) .wordmark__name::first-letter { color: var(--sky); }
+  :global(html[data-mode="games"]) .mode-switch button,
+  :global(html[data-mode="games"]) .site-nav a { font-family: var(--font-display); font-weight: 400; }
+  :global(html[data-mode="games"]) .mode-switch__thumb { transition: transform 300ms steps(4); }
+
+  @media (max-width: 760px) {
+    .site-nav { display: none; }
+    .mode-switch { margin-left: auto; }
+  }
+  @media (max-width: 380px) {
+    .mode-switch button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  }
+</style>

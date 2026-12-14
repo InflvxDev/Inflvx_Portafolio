@@ -1,0 +1,103 @@
+---
+import Icon from './Icon.astro';
+import { games } from '../data/games.js';
+
+const spans: Record<string, number> = {
+  'secret-milestones': 12, statscraft: 6, wearbound: 6, 'team-forge': 6, 'balanced-villagers': 6,
+};
+---
+
+<section id="mods" class="section only-games" aria-labelledby="mods-title">
+  <h2 id="mods-title" class="section__title">Mods y Datapacks</h2>
+  <p class="section__lead">Cinco datapacks y un resource pack, públicos con licencia MIT. Todo hecho para aprender.</p>
+
+  <div class="bento">
+    {games.map((g) => (
+      <article
+        id={`g-${g.id}`}
+        class:list={['cell', 'mod', 'rise', { 'mod--wide': spans[g.id] === 12 }]}
+        style={`grid-column: span ${spans[g.id] ?? 6}`}
+        aria-labelledby={`g-${g.id}-title`}
+      >
+        <img class="pixel mod__icon" src={g.icon} alt="" width="96" height="96" loading="lazy" />
+        <div class="mod__body">          <h3 id={`g-${g.id}-title`}>{g.title}</h3>
+
+          <p class="mod__kind">{g.kind}</p>
+          <p class="mod__desc">{g.description}</p>
+          {g.facts.length > 0 && (
+            <ul class="mod__facts" role="list">
+              {g.facts.map((f) => <li><b class="tabular">{f.value}</b>{f.label}</li>)}
+            </ul>
+          )}
+          <a class="btn btn--small btn--ghost mod__link" href={g.repo} target="_blank" rel="noopener">
+            <Icon name="github" />Ver en GitHub<span class="sr-only"> {g.title} (abre en otra pestaña)</span>
+          </a>
+        </div>
+        {g.previews && (
+          <div class:list={['mod__preview', { 'mod__preview--cycle': g.previews.length > 1 }]} data-cycle>
+            {g.previews.length > 1 && <button class="mod__pause" type="button" aria-pressed="false" data-cycle-toggle>Pausar</button>}
+            {g.previews.map((pv) => (
+              <figure class="mod__slide">
+                <div class="mod__art"><img class="pixel" src={pv.src} alt={pv.alt} width={pv.w} height={pv.h} loading="lazy" /></div>
+                <figcaption>{pv.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .section { padding-top: clamp(64px, 8vw, 112px); }
+  .section__title { font-size: clamp(2.25rem, 4vw, 3.5rem); margin-bottom: 12px; }
+  .section__lead { color: var(--ink-2); max-width: 62ch; margin-bottom: clamp(20px, 2.5vw, 32px); }
+
+  .mod { display: grid; grid-template-columns: auto 1fr; gap: 18px 22px; align-items: start; }
+  .mod--wide { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.1fr); }
+  .mod__icon { width: 80px; height: 80px; }
+  .mod__body { display: grid; gap: 8px; justify-items: start; min-width: 0; }
+  .mod__kind { font-size: 0.875rem; color: var(--sky); font-family: var(--font-display); }
+  .mod h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); }
+  .mod__desc { color: var(--ink-2); max-width: 58ch; }
+  .mod__facts { list-style: none; padding: 0; margin: 4px 0; display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--ink-2); }
+  .mod__facts b { font-family: var(--font-display); font-weight: 400; font-size: 1.75rem; color: var(--accent); margin-right: 6px; vertical-align: -0.1em; }
+  .mod__link { margin-top: 6px; }
+
+  .mod__preview { position: relative; display: grid; align-self: center; background: #8b8b8b; padding: 10px; }
+  .mod__pause { position: absolute; z-index: 2; top: 16px; right: 16px; font: 400 0.8125rem/1 var(--font-display); padding: 6px 8px; min-height: 32px; border: 2px solid #10172e; background: #c6c6c6; color: #10172e; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .mod__pause { display: none; } }
+  .mod__slide { grid-area: 1 / 1; margin: 0; display: flex; flex-direction: column; }
+  .mod__art { position: relative; aspect-ratio: 1144 / 948; min-height: 0; overflow: hidden; }
+  .mod__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .mod__slide figcaption { font-size: 0.8125rem; color: #10172e; margin-top: 8px; background: #c6c6c6; padding: 4px 8px; }
+  /* Dos imágenes que se turnan: fundido en escalones, como un cambio de textura. */
+  .mod__preview--cycle .mod__slide + .mod__slide { visibility: hidden; }
+  @media (prefers-reduced-motion: no-preference) {
+    .mod__preview--cycle .mod__slide { animation: swap-a 10s steps(1) infinite; }
+    .mod__preview--cycle .mod__slide + .mod__slide { visibility: visible; animation-name: swap-b; }
+    .mod__preview--cycle .mod__art img { animation: dissolve 10s infinite; }
+    .mod__preview--cycle .mod__slide + .mod__slide .mod__art img { animation-delay: -5s; }
+    .mod__preview--cycle:is(:hover, .is-paused) .mod__slide, .mod__preview--cycle:is(:hover, .is-paused) .mod__art img { animation-play-state: paused; }
+  }
+  @keyframes swap-a { 0% { visibility: visible; } 50% { visibility: hidden; } }
+  @keyframes swap-b { 0% { visibility: hidden; } 50% { visibility: visible; } }
+  @keyframes dissolve {
+    0% { opacity: 0; animation-timing-function: steps(4); }
+    4% { opacity: 1; }
+    46% { opacity: 1; animation-timing-function: steps(4); }
+    50% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+  .mod:hover { --rim: var(--sky); }
+
+  @media (max-width: 900px) {
+    .mod, .mod--wide { grid-column: span 6 !important; grid-template-columns: auto 1fr; }
+    .mod__preview { grid-column: 1 / -1; }
+  }
+  @media (max-width: 600px) {
+    .mod, .mod--wide { grid-template-columns: 1fr; }
+    .mod__icon { width: 64px; height: 64px; }
+  }
+</style>

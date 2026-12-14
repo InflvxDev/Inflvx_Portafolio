@@ -1,0 +1,156 @@
+---
+import Icon from './Icon.astro';
+import { siteConfig } from '../data/site.config.js';
+import { technologies } from '../data/technologies.js';
+
+const stack = ['React', 'Next.js', 'Astro', 'Flutter', 'Angular', 'Python', 'C#', 'Java', 'SQL'];
+const iconOf = (name: string) => technologies.find((t) => t.name === name)?.svg;
+---
+
+<section id="inicio" class="hero only-web" aria-labelledby="hero-title">
+  <div class="bento">
+    <div class="cell hero-avatar print-in" style="--i:0">
+      <img src="/images/avatar.png" alt="Avatar de Sebastian Ochoa Rangel" width="400" height="400" fetchpriority="high" />
+      <span class="hero-avatar__handle">@{siteConfig.handle}</span>
+    </div>
+
+    <div class="cell hero-name print-in" style="--i:1">
+      <h1 id="hero-title">Sebastian<br />Ochoa Rangel</h1>
+      <p class="hero-name__where">Ingeniero de Sistemas · Colombia</p>
+    </div>
+
+    <div class="cell hero-role print-in" style="--i:2">
+      <p class="hero-role__text">Desarrollador que se adapta a cualquier plataforma: <strong>web, escritorio y móvil</strong>, y también datos.</p>
+      <p class="prompt"><span class="prompt__sign" aria-hidden="true">&gt;</span>Si puedes imaginarlo, puedes programarlo.</p>
+    </div>
+
+    <div class="cell hero-stack print-in" style="--i:3">
+      <h2 class="mini-title">Stack principal</h2>
+      <ul class="chips stack" role="list">
+        {stack.map((t, n) => {
+          const svg = iconOf(t);
+          return (
+            <li class="chip stack__item" style={`--n:${n}`}>
+              {svg && <span class="stack__icon" aria-hidden="true" set:html={svg} />}
+              {t}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+
+    <div class="cell hero-cta print-in" style="--i:4">
+      <button class="btn" type="button" data-copy-email={siteConfig.email}>
+        <Icon name="copy" /><span data-copy-label>Copiar correo</span>
+      </button>
+      <a class="btn btn--ghost" href={`mailto:${siteConfig.email}`}><Icon name="mail" />Escribir</a>
+      <p class="sr-only" aria-live="polite" data-copy-status></p>
+    </div>
+
+    <article class="cell cell--field hero-ohi print-in" style="--i:5" aria-labelledby="hero-ohi-title">
+      <div class="hero-ohi__head">
+        <h2 id="hero-ohi-title">Hokoku y BloodShot</h2>
+        <p>Hokoku centraliza la información de las áreas administrativas y asistenciales de la clínica. BloodShot, su extensión, lleva el banco de sangre.</p>
+        <span class="seal seal--live">En producción · Clínica OHI</span>
+        <div class="hero-ohi__actions">
+          <button class="btn btn--small btn--on-field" type="button" data-open-gallery="hokoku"><Icon name="images" />Hokoku</button>
+          <button class="btn btn--small btn--on-field btn--ghost" type="button" data-open-gallery="bloodshot">BloodShot</button>
+        </div>
+      </div>
+      <div class="plates" aria-hidden="true">
+        <img class="plate plate--back" src="/projects/bloodshotfolioreg.webp" alt="" width="1920" height="951" />
+        <img class="plate plate--front" src="/projects/hokokuwelcomeusers.webp" alt="" width="1920" height="951" />
+      </div>
+    </article>
+
+    <article class="cell hero-elite print-in" style="--i:6" aria-labelledby="hero-elite-title">
+      <div class="hero-elite__head">
+        <span class="seal">Nuevo</span>
+        <h2 id="hero-elite-title">EliteCraft Fan Web</h2>
+        <a class="link-arrow" href="https://elitecraft.info" target="_blank" rel="noopener">elitecraft.info <Icon name="arrow" /><span class="sr-only"> (abre en otra pestaña)</span></a>
+      </div>
+      <button class="hero-elite__shot" type="button" data-open-gallery="elitecraft" aria-label="Ver pantallas de EliteCraft Fan Web">
+        <img src="/projects/elitecraftinicio.webp" alt="" width="1440" height="900" />
+      </button>
+    </article>
+  </div>
+</section>
+
+<style>
+  .hero { padding-top: clamp(14px, 2vw, 24px); }
+
+  .hero-avatar { grid-column: span 3; grid-row: span 2; padding: 0; overflow: hidden; display: grid; }
+  .hero-avatar img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1; }
+  .hero-avatar__handle {
+    grid-area: 1 / 1; align-self: end; justify-self: start; margin: 12px;
+    font: 600 0.75rem/1 var(--font-mono); padding: 0.45em 0.6em; border-radius: 4px;
+    background: var(--porcelain); color: var(--rim); border: 1px solid var(--rim-soft);
+  }
+
+  .hero-name { grid-column: span 5; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+  .hero-name h1 { font-size: clamp(1.9rem, 3.3vw, 2.9rem); color: var(--rim); }
+  .hero-name__where { font: 500 0.8125rem/1.3 var(--font-mono); color: var(--ink-2); }
+
+  .hero-role { grid-column: span 4; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+  .hero-role__text { color: var(--ink-2); font-size: 0.975rem; }
+  .hero-role__text strong { color: var(--ink); }
+  .prompt { font: 500 0.8125rem/1.5 var(--font-mono); color: var(--rim); }
+  .prompt__sign { color: var(--ink-2); margin-right: 0.4em; }
+
+  .mini-title { font: 600 0.75rem/1 var(--font-mono); letter-spacing: 0; color: var(--ink-2); margin-bottom: 12px; }
+  .hero-stack { grid-column: span 5; }
+  .stack__icon { display: inline-flex; width: 14px; height: 14px; }
+  .stack__icon :global(svg) { width: 100%; height: 100%; fill: currentColor; }
+  .stack__item { color: var(--ink); }
+
+  .hero-cta { grid-column: span 4; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .hero-cta .btn { flex: 1 1 auto; justify-content: center; }
+
+  .hero-ohi { grid-column: span 7; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 20px; overflow: hidden; min-height: 320px; }
+  .hero-ohi__head { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .hero-ohi .seal { white-space: nowrap; }
+  .hero-ohi h2 { font-size: clamp(1.35rem, 1.8vw, 1.6rem); }
+  .hero-ohi p { color: var(--field-ink-2); font-size: 0.9375rem; }
+  .hero-ohi__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  .plates { position: relative; min-height: 240px; }
+  .plate { position: absolute; width: 88%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0; border-radius: 6px; border: 1px solid var(--field-ink-2); background: #fff; }
+  .plate--back { right: 0; top: 0; opacity: 0.55; }
+  .plate--front { left: 0; bottom: 0; transition: transform 500ms var(--ease-out); box-shadow: 0 0 0 6px var(--field); }
+  .hero-ohi:hover .plate--front { transform: translate(-6px, -6px); }
+
+  .hero-elite { grid-column: span 5; display: flex; flex-direction: column; gap: 14px; }
+  .hero-elite__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .hero-elite h2 { font-size: 1.25rem; }
+  .hero-elite .link-arrow { margin-left: auto; }
+  .hero-elite__shot { flex: 1; min-height: 180px; padding: 0; border: 1px solid var(--rim-soft); border-radius: 6px; overflow: hidden; background: #111; cursor: zoom-in; }
+  .hero-elite__shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; transition: transform 600ms var(--ease-out); }
+  .hero-elite__shot:hover img { transform: scale(1.03); }
+
+  .link-arrow { display: inline-flex; align-items: center; gap: 4px; font: 600 0.8125rem/1 var(--font-mono); color: var(--rim); text-decoration: none; }
+  .link-arrow:hover { text-decoration: underline; }
+  .link-arrow :global(svg) { width: 14px; height: 14px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .stack__item { animation: chip-in 500ms var(--ease-out) backwards; animation-delay: calc(350ms + var(--n) * 35ms); }
+  }
+  @keyframes chip-in { from { opacity: 0; transform: translateY(6px); } }
+
+  @media (max-width: 1100px) {
+    .hero-avatar { grid-column: span 4; }
+    .hero-name { grid-column: span 8; }
+    .hero-role { grid-column: span 8; }
+    .hero-stack { grid-column: span 7; }
+    .hero-cta { grid-column: span 5; }
+    .hero-ohi, .hero-elite { grid-column: span 12; }
+  }
+  @media (max-width: 900px) {
+    .hero-avatar { grid-column: span 2; grid-row: span 2; }
+    .hero-name, .hero-role { grid-column: span 4; }
+    .hero-stack, .hero-cta, .hero-ohi, .hero-elite { grid-column: span 6; }
+  }
+  @media (max-width: 600px) {
+    .hero-avatar { max-height: 190px; }
+    .hero-avatar img { aspect-ratio: auto; height: 190px; object-position: 50% 30%; }
+    .hero-ohi { grid-template-columns: 1fr; }
+  }
+</style>

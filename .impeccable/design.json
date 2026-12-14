@@ -1,0 +1,878 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T16:38:02.513Z",
+  "title": "Design System: InflvxDev Portafolio",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Porcelana azulada",
+        "canonical": "#eef3f9",
+        "cssVar": "--ground",
+        "mode": "web",
+        "oklch": "oklch(96.2% 0.010 252.8)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#24272a",
+          "#41454a",
+          "#62666c",
+          "#858a8f",
+          "#aaaeb4",
+          "#ced1d6",
+          "#eceff2"
+        ]
+      },
+      "dot": {
+        "role": "neutral",
+        "displayName": "Punteado pastel",
+        "canonical": "#cbdaee",
+        "cssVar": "--dot",
+        "mode": "web",
+        "oklch": "oklch(88.3% 0.032 255.6)",
+        "tonalRamp": [
+          "#070b12",
+          "#1f2732",
+          "#3a4656",
+          "#5a6779",
+          "#7d8a9d",
+          "#a1afc2",
+          "#c7d2e1",
+          "#e8eff9"
+        ]
+      },
+      "porcelain": {
+        "role": "neutral",
+        "displayName": "Esmalte",
+        "canonical": "#ffffff",
+        "cssVar": "--porcelain",
+        "mode": "web",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "rim": {
+        "role": "primary",
+        "displayName": "Cobalto de filete",
+        "canonical": "#1d3a78",
+        "cssVar": "--rim",
+        "mode": "web",
+        "oklch": "oklch(36.4% 0.112 263.1)",
+        "tonalRamp": [
+          "#020922",
+          "#0f244f",
+          "#244180",
+          "#4364a6",
+          "#6588cd",
+          "#89adf5",
+          "#b4d1ff",
+          "#dbefff"
+        ]
+      },
+      "rim-soft": {
+        "role": "neutral",
+        "displayName": "Filete fino",
+        "canonical": "#c3d4ec",
+        "cssVar": "--rim-soft",
+        "mode": "web",
+        "oklch": "oklch(86.5% 0.038 257.0)",
+        "tonalRamp": [
+          "#060b13",
+          "#1d2734",
+          "#38465a",
+          "#58677c",
+          "#7b8aa1",
+          "#9fafc6",
+          "#c5d2e4",
+          "#e7effc"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#13254d",
+        "cssVar": "--ink",
+        "mode": "web",
+        "oklch": "oklch(27.4% 0.078 263.8)",
+        "tonalRamp": [
+          "#040a1b",
+          "#172543",
+          "#2f446f",
+          "#4f6593",
+          "#7189b9",
+          "#95aee0",
+          "#bed1f8",
+          "#e1efff"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Tinta segunda",
+        "canonical": "#3b5282",
+        "cssVar": "--ink-2",
+        "mode": "web",
+        "oklch": "oklch(44.3% 0.084 263.9)",
+        "tonalRamp": [
+          "#040a1d",
+          "#162545",
+          "#2d4372",
+          "#4d6597",
+          "#6f89bd",
+          "#93aee4",
+          "#bcd1fc",
+          "#e0efff"
+        ]
+      },
+      "field": {
+        "role": "primary",
+        "displayName": "Campo cobalto",
+        "canonical": "#1d3a78",
+        "cssVar": "--field",
+        "mode": "web",
+        "oklch": "oklch(36.4% 0.112 263.1)",
+        "tonalRamp": [
+          "#020922",
+          "#0f244f",
+          "#244180",
+          "#4364a6",
+          "#6588cd",
+          "#89adf5",
+          "#b4d1ff",
+          "#dbefff"
+        ]
+      },
+      "field-deep": {
+        "role": "primary",
+        "displayName": "Cobalto profundo",
+        "canonical": "#12285a",
+        "cssVar": "--field-deep",
+        "mode": "web",
+        "oklch": "oklch(29.2% 0.094 263.7)",
+        "tonalRamp": [
+          "#030a1f",
+          "#142549",
+          "#2a4377",
+          "#4a659c",
+          "#6c88c3",
+          "#8faeea",
+          "#b9d1ff",
+          "#deefff"
+        ]
+      },
+      "field-ink": {
+        "role": "neutral",
+        "displayName": "Tinta de campo",
+        "canonical": "#f4f8fe",
+        "cssVar": "--field-ink",
+        "mode": "web",
+        "oklch": "oklch(97.8% 0.009 258.3)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#24272a",
+          "#42454a",
+          "#63666b",
+          "#86898f",
+          "#aaaeb4",
+          "#ced1d5",
+          "#edeff1"
+        ]
+      },
+      "field-ink-2": {
+        "role": "neutral",
+        "displayName": "Tinta de campo segunda",
+        "canonical": "#c9d8f1",
+        "cssVar": "--field-ink-2",
+        "mode": "web",
+        "oklch": "oklch(87.9% 0.038 260.7)",
+        "tonalRamp": [
+          "#070b13",
+          "#1e2735",
+          "#39455a",
+          "#5a677c",
+          "#7c8aa1",
+          "#a0afc7",
+          "#c6d2e4",
+          "#e7effc"
+        ]
+      },
+      "wave": {
+        "role": "primary",
+        "displayName": "Ola",
+        "canonical": "#2b4b8e",
+        "cssVar": "--wave",
+        "mode": "web",
+        "oklch": "oklch(42.6% 0.117 263.1)",
+        "tonalRamp": [
+          "#010923",
+          "#0e2351",
+          "#224183",
+          "#4164a9",
+          "#6388d0",
+          "#87adf8",
+          "#b3d1ff",
+          "#daefff"
+        ]
+      },
+      "sky": {
+        "role": "secondary",
+        "displayName": "Azul cielo",
+        "canonical": "#a9d4ee",
+        "cssVar": "--sky",
+        "mode": "web",
+        "oklch": "oklch(84.8% 0.058 234.9)",
+        "tonalRamp": [
+          "#010d16",
+          "#0e2a39",
+          "#224a60",
+          "#446c83",
+          "#668fa7",
+          "#8ab5ce",
+          "#b6d6ea",
+          "#ddf2ff"
+        ]
+      },
+      "accent": {
+        "role": "tertiary",
+        "displayName": "Bermellón iroe",
+        "canonical": "#c8432b",
+        "cssVar": "--accent",
+        "mode": "web",
+        "oklch": "oklch(56.8% 0.173 32.5)",
+        "tonalRamp": [
+          "#240000",
+          "#520000",
+          "#860300",
+          "#af3721",
+          "#d85d46",
+          "#ff836a",
+          "#ffb39f",
+          "#ffdccd"
+        ]
+      },
+      "accent-ink": {
+        "role": "neutral",
+        "displayName": "Tinta sobre acento",
+        "canonical": "#ffffff",
+        "cssVar": "--accent-ink",
+        "mode": "web",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "games-ground": {
+        "role": "neutral",
+        "displayName": "Porcelana azulada (Juegos)",
+        "canonical": "#0a1230",
+        "cssVar": "--ground",
+        "mode": "games",
+        "oklch": "oklch(19.5% 0.061 268.9)",
+        "tonalRamp": [
+          "#060a18",
+          "#1d253d",
+          "#384366",
+          "#58658a",
+          "#7a88af",
+          "#9eadd5",
+          "#c5d0f0",
+          "#e6eeff"
+        ]
+      },
+      "games-dot": {
+        "role": "neutral",
+        "displayName": "Punteado pastel (Juegos)",
+        "canonical": "#18265a",
+        "cssVar": "--dot",
+        "mode": "games",
+        "oklch": "oklch(29.0% 0.095 268.5)",
+        "tonalRamp": [
+          "#04091f",
+          "#182349",
+          "#304178",
+          "#4f639d",
+          "#7187c3",
+          "#95aceb",
+          "#bdd0ff",
+          "#e1eeff"
+        ]
+      },
+      "games-porcelain": {
+        "role": "neutral",
+        "displayName": "Esmalte (Juegos)",
+        "canonical": "#111d45",
+        "cssVar": "--porcelain",
+        "mode": "games",
+        "oklch": "oklch(24.6% 0.077 267.8)",
+        "tonalRamp": [
+          "#050a1b",
+          "#1a2543",
+          "#33436e",
+          "#536493",
+          "#7588b8",
+          "#99ade0",
+          "#c1d0f8",
+          "#e3eeff"
+        ]
+      },
+      "games-rim": {
+        "role": "primary",
+        "displayName": "Cobalto de filete (Juegos)",
+        "canonical": "#5d86e8",
+        "cssVar": "--rim",
+        "mode": "games",
+        "oklch": "oklch(63.7% 0.154 265.2)",
+        "tonalRamp": [
+          "#01052b",
+          "#0a1e5e",
+          "#1b3b96",
+          "#3a5fbd",
+          "#5b84e6",
+          "#7eaaff",
+          "#acd0ff",
+          "#d6efff"
+        ]
+      },
+      "games-rim-soft": {
+        "role": "neutral",
+        "displayName": "Filete fino (Juegos)",
+        "canonical": "#2a3d7c",
+        "cssVar": "--rim-soft",
+        "mode": "games",
+        "oklch": "oklch(38.0% 0.109 268.2)",
+        "tonalRamp": [
+          "#040822",
+          "#16224e",
+          "#2c407f",
+          "#4b62a5",
+          "#6d86cc",
+          "#90abf4",
+          "#bad0ff",
+          "#dfeeff"
+        ]
+      },
+      "games-ink": {
+        "role": "neutral",
+        "displayName": "Tinta (Juegos)",
+        "canonical": "#eaf1ff",
+        "cssVar": "--ink",
+        "mode": "games",
+        "oklch": "oklch(95.7% 0.020 264.5)",
+        "tonalRamp": [
+          "#090b10",
+          "#23262e",
+          "#404550",
+          "#606672",
+          "#838996",
+          "#a8aebb",
+          "#ccd1db",
+          "#ebeff6"
+        ]
+      },
+      "games-ink-2": {
+        "role": "neutral",
+        "displayName": "Tinta segunda (Juegos)",
+        "canonical": "#b4c6ec",
+        "cssVar": "--ink-2",
+        "mode": "games",
+        "oklch": "oklch(82.6% 0.057 265.2)",
+        "tonalRamp": [
+          "#060b17",
+          "#1c263c",
+          "#364464",
+          "#566687",
+          "#7889ad",
+          "#9caed3",
+          "#c3d1ee",
+          "#e5efff"
+        ]
+      },
+      "games-field": {
+        "role": "primary",
+        "displayName": "Campo cobalto (Juegos)",
+        "canonical": "#1a3486",
+        "cssVar": "--field",
+        "mode": "games",
+        "oklch": "oklch(36.1% 0.141 266.0)",
+        "tonalRamp": [
+          "#020628",
+          "#0e2059",
+          "#213c8f",
+          "#3f60b6",
+          "#6185de",
+          "#84aaff",
+          "#b0d0ff",
+          "#d8eeff"
+        ]
+      },
+      "games-field-deep": {
+        "role": "primary",
+        "displayName": "Cobalto profundo (Juegos)",
+        "canonical": "#0e1d52",
+        "cssVar": "--field-deep",
+        "mode": "games",
+        "oklch": "oklch(25.7% 0.099 267.0)",
+        "tonalRamp": [
+          "#040920",
+          "#16234a",
+          "#2d417a",
+          "#4c639f",
+          "#6e87c5",
+          "#92aced",
+          "#bbd0ff",
+          "#e0eeff"
+        ]
+      },
+      "games-field-ink": {
+        "role": "neutral",
+        "displayName": "Tinta de campo (Juegos)",
+        "canonical": "#f4f8ff",
+        "cssVar": "--field-ink",
+        "mode": "games",
+        "oklch": "oklch(97.8% 0.010 261.8)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#24262a",
+          "#42454b",
+          "#63666c",
+          "#868990",
+          "#aaaeb5",
+          "#ced1d6",
+          "#eceef2"
+        ]
+      },
+      "games-field-ink-2": {
+        "role": "neutral",
+        "displayName": "Tinta de campo segunda (Juegos)",
+        "canonical": "#c3d3f5",
+        "cssVar": "--field-ink-2",
+        "mode": "games",
+        "oklch": "oklch(86.6% 0.050 265.4)",
+        "tonalRamp": [
+          "#060b16",
+          "#1d2639",
+          "#384560",
+          "#586684",
+          "#7a89a8",
+          "#9faecf",
+          "#c5d1eb",
+          "#e6efff"
+        ]
+      },
+      "games-wave": {
+        "role": "primary",
+        "displayName": "Ola (Juegos)",
+        "canonical": "#2a47a3",
+        "cssVar": "--wave",
+        "mode": "games",
+        "oklch": "oklch(43.3% 0.153 266.6)",
+        "tonalRamp": [
+          "#02052b",
+          "#0d1e5d",
+          "#203a95",
+          "#3e5ebc",
+          "#5f83e5",
+          "#82a9ff",
+          "#afcfff",
+          "#d7eeff"
+        ]
+      },
+      "games-sky": {
+        "role": "secondary",
+        "displayName": "Turquesa (Juegos)",
+        "canonical": "#45d1b6",
+        "cssVar": "--sky",
+        "mode": "games",
+        "oklch": "oklch(77.9% 0.125 177.3)",
+        "tonalRamp": [
+          "#00120b",
+          "#003426",
+          "#005944",
+          "#007c65",
+          "#00a188",
+          "#38c7ad",
+          "#8ae6d0",
+          "#c2fdee"
+        ]
+      },
+      "games-accent": {
+        "role": "tertiary",
+        "displayName": "Oro (Juegos)",
+        "canonical": "#f2c94c",
+        "cssVar": "--accent",
+        "mode": "games",
+        "oklch": "oklch(85.0% 0.146 90.5)",
+        "tonalRamp": [
+          "#170700",
+          "#3b2000",
+          "#633d00",
+          "#865f00",
+          "#ab8300",
+          "#d1a91f",
+          "#ecce7a",
+          "#ffedb7"
+        ]
+      },
+      "games-accent-ink": {
+        "role": "neutral",
+        "displayName": "Tinta sobre acento (Juegos)",
+        "canonical": "#0a1230",
+        "cssVar": "--accent-ink",
+        "mode": "games",
+        "oklch": "oklch(19.5% 0.061 268.9)",
+        "tonalRamp": [
+          "#060a18",
+          "#1d253d",
+          "#384366",
+          "#58658a",
+          "#7a88af",
+          "#9eadd5",
+          "#c5d0f0",
+          "#e6eeff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Solo el nombre en la celda de nombre del hero, en cobalto."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de sección en Web; el contacto sube a clamp(1.8rem, 3.4vw, 2.8rem)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Puesto, EliteCraft, campo OHI y canales de contacto (1.2 a 1.75rem)."
+      },
+      "card-title": {
+        "displayName": "Card Title",
+        "purpose": "Nombre de proyecto; 1.3rem en la tarjeta grande."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido en Zen Kaku Gothic New."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Botones, navegación y switch en mono."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Lugar, prompt del lema, handles y enlaces de proyecto."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sellos, contador, handle del avatar y minititulos; chips y fechas a 500."
+      },
+      "games-display": {
+        "displayName": "Games Display",
+        "purpose": "Titulares, botones y cifras en modo Juegos (sustituye --font-display)."
+      }
+    },
+    "modes": {
+      "web": {
+        "selector": ":root",
+        "default": true,
+        "colorScheme": "light"
+      },
+      "games": {
+        "selector": "html[data-mode=\"games\"]",
+        "colorScheme": "dark",
+        "overrides": [
+          "--font-display: \"DotGothic16\", ui-monospace, monospace",
+          "--radius: 0px",
+          "--radius-sm: 0px"
+        ],
+        "persistence": "localStorage inflvx-mode; URL ?modo=juegos"
+      }
+    },
+    "shadows": [
+      {
+        "name": "plate-mat",
+        "value": "0 0 0 6px var(--field)",
+        "purpose": "Paspartú de la captura delantera en el campo OHI."
+      },
+      {
+        "name": "nav-active-tab",
+        "value": "inset 0 -2px 0 var(--rim)",
+        "purpose": "Subrayado de la ancla activa."
+      },
+      {
+        "name": "games-pixel-rim",
+        "value": "0 -4px 0 0 var(--rim), 0 4px 0 0 var(--rim), -4px 0 0 0 var(--rim), 4px 0 0 0 var(--rim)",
+        "purpose": "Borde escalonado de compartimento en Juegos (sky en campos)."
+      },
+      {
+        "name": "games-button-bevel",
+        "value": "inset -4px -4px 0 0 color-mix(in srgb, #000 30%, transparent)",
+        "purpose": "Bisel de botón de píxel en Juegos."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Curva única de Web."
+      },
+      {
+        "name": "glaze-in",
+        "value": "clip-path inset(100% 0 0 0 round var(--radius)) -> inset(0); 650ms ease-out; delay --i * 55ms",
+        "purpose": "Esmaltado de compartimentos .print-in."
+      },
+      {
+        "name": "ink-in",
+        "value": "opacity 0, translateY(10px) -> none; 500ms ease-out; delay --i * 55ms + 200ms",
+        "purpose": "Contenido tras el esmalte."
+      },
+      {
+        "name": "chip-in",
+        "value": "opacity 0, translateY(6px) -> none; 500ms ease-out; delay 350ms + --n * 35ms",
+        "purpose": "Chips del stack del hero, escalonados."
+      },
+      {
+        "name": "rise-in",
+        "value": "translateY(14px) -> none; animation-timeline: view(); entry 0% to 40%",
+        "purpose": "Subida ligada al scroll (.rise)."
+      },
+      {
+        "name": "typed-motto",
+        "value": "38ms por carácter, 220ms tras coma, inicio a 700ms; solo Web, con JS y sin reduced-motion",
+        "purpose": "El lema se escribe una vez como en una terminal (src/scripts/site.ts)."
+      },
+      {
+        "name": "caret",
+        "value": "opacity blink; 1.1s steps(1) infinite",
+        "purpose": "Cursor de bloque del prompt (y del titular de Juegos)."
+      },
+      {
+        "name": "details-open",
+        "value": "opacity 0, translateY(-4px) -> none; 320ms ease-out",
+        "purpose": "Lista de logros al abrir <details>."
+      },
+      {
+        "name": "shot-zoom",
+        "value": "scale(1.04) 600ms ease-out (EliteCraft 1.03); contador translateY(4px) -> 0, opacity .88 -> 1, 250ms",
+        "purpose": "Hover de tarjetas de proyecto."
+      },
+      {
+        "name": "plate-shift",
+        "value": "translate(-6px, -6px); 500ms ease-out",
+        "purpose": "Hover del plato delantero en el campo OHI."
+      },
+      {
+        "name": "tile-wave",
+        "value": "scale 0 -> 1.02 -> 0; 240ms per tile; steps(4, end); radial delay up to 520ms",
+        "purpose": "Transición de modo por azulejos desde el switch."
+      },
+      {
+        "name": "button-lift",
+        "value": "translateY(-1px); 160ms ease-out (Juegos: 120ms steps(2))",
+        "purpose": "Hover de botones."
+      },
+      {
+        "name": "switch-thumb",
+        "value": "420ms ease-out (Juegos: 300ms steps(4))",
+        "purpose": "Pulgar del switch."
+      },
+      {
+        "name": "gallery-in",
+        "value": "opacity 0, translateY(16px) scale(0.98) -> none; 320ms ease-out",
+        "purpose": "Apertura del diálogo."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all keyframe motion gated on prefers-reduced-motion: no-preference; transitions forced to 0.01ms on reduce; typing and tile wave skipped",
+        "purpose": "Respeto de reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "switch-icons-only",
+        "value": "380px"
+      },
+      {
+        "name": "single-column",
+        "value": "600px"
+      },
+      {
+        "name": "nav-hidden",
+        "value": "760px"
+      },
+      {
+        "name": "six-column",
+        "value": "900px"
+      },
+      {
+        "name": "hero-reflow",
+        "value": "1100px"
+      }
+    ],
+    "focus": {
+      "value": "outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px (0 en Juegos); field-ink sobre campos"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal en Web (Copiar correo).",
+      "html": "<button class=\"ds-btn\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg>Copiar correo</button>",
+      "css": ":host{--ground:#eef3f9;--dot:#cbdaee;--porcelain:#fff;--rim:#1d3a78;--rim-soft:#c3d4ec;--ink:#13254d;--ink-2:#3b5282;--field:#1d3a78;--field-ink:#f4f8fe;--field-ink-2:#c9d8f1;--wave:#2b4b8e;--sky:#a9d4ee;--accent:#c8432b;--focus:#c8432b;--radius:10px;--radius-sm:6px;--rim-w:1.5px;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-mono:\"JetBrains Mono\",ui-monospace,\"Cascadia Code\",monospace;--font-body:\"Zen Kaku Gothic New\",system-ui,sans-serif;font-family:var(--font-body);color:var(--ink)}.ds-btn{--b:var(--ink);display:inline-flex;align-items:center;gap:.55em;min-height:42px;padding:.6em 1em;border:1.5px solid var(--b);border-radius:var(--radius-sm);background:var(--b);color:var(--porcelain);font:600 .875rem/1.1 var(--font-mono);text-decoration:none;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 160ms,color 160ms}.ds-btn:hover{transform:translateY(-1px)}.ds-btn:active{transform:translateY(0)}.ds-btn:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.ds-btn svg{width:1.15em;height:1.15em}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Acción secundaria junto al primario.",
+      "html": "<a class=\"ds-btn ds-btn--ghost\" href=\"#\">Escribir</a>",
+      "css": ":host{--ground:#eef3f9;--dot:#cbdaee;--porcelain:#fff;--rim:#1d3a78;--rim-soft:#c3d4ec;--ink:#13254d;--ink-2:#3b5282;--field:#1d3a78;--field-ink:#f4f8fe;--field-ink-2:#c9d8f1;--wave:#2b4b8e;--sky:#a9d4ee;--accent:#c8432b;--focus:#c8432b;--radius:10px;--radius-sm:6px;--rim-w:1.5px;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-mono:\"JetBrains Mono\",ui-monospace,\"Cascadia Code\",monospace;--font-body:\"Zen Kaku Gothic New\",system-ui,sans-serif;font-family:var(--font-body);color:var(--ink)}.ds-btn{--b:var(--ink);display:inline-flex;align-items:center;gap:.55em;min-height:42px;padding:.6em 1em;border:1.5px solid var(--b);border-radius:var(--radius-sm);background:var(--b);color:var(--porcelain);font:600 .875rem/1.1 var(--font-mono);text-decoration:none;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 160ms,color 160ms}.ds-btn:hover{transform:translateY(-1px)}.ds-btn:active{transform:translateY(0)}.ds-btn:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.ds-btn svg{width:1.15em;height:1.15em}.ds-btn--ghost{background:transparent;color:var(--b)}.ds-btn--ghost:hover{background:color-mix(in srgb,var(--b) 8%,transparent)}"
+    },
+    {
+      "name": "On-field Button",
+      "kind": "button",
+      "refersTo": "button-on-field",
+      "description": "Botón pequeño sobre un campo cobalto.",
+      "html": "<div class=\"ds-field\"><button class=\"ds-btn ds-btn--on-field ds-btn--small\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"14\" height=\"12\" rx=\"1\"/><path d=\"M7 21h14V9\"/></svg>Hokoku</button></div>",
+      "css": ":host{--ground:#eef3f9;--dot:#cbdaee;--porcelain:#fff;--rim:#1d3a78;--rim-soft:#c3d4ec;--ink:#13254d;--ink-2:#3b5282;--field:#1d3a78;--field-ink:#f4f8fe;--field-ink-2:#c9d8f1;--wave:#2b4b8e;--sky:#a9d4ee;--accent:#c8432b;--focus:#c8432b;--radius:10px;--radius-sm:6px;--rim-w:1.5px;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-mono:\"JetBrains Mono\",ui-monospace,\"Cascadia Code\",monospace;--font-body:\"Zen Kaku Gothic New\",system-ui,sans-serif;font-family:var(--font-body);color:var(--ink)}.ds-btn{--b:var(--ink);display:inline-flex;align-items:center;gap:.55em;min-height:42px;padding:.6em 1em;border:1.5px solid var(--b);border-radius:var(--radius-sm);background:var(--b);color:var(--porcelain);font:600 .875rem/1.1 var(--font-mono);text-decoration:none;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 160ms,color 160ms}.ds-btn:hover{transform:translateY(-1px)}.ds-btn:active{transform:translateY(0)}.ds-btn:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.ds-btn svg{width:1.15em;height:1.15em}.ds-field{background:var(--field);padding:20px;border-radius:var(--radius)}.ds-btn--on-field{--b:var(--field-ink);color:var(--field)}.ds-btn--on-field:focus-visible{outline-color:var(--field-ink)}.ds-btn--small{min-height:36px;padding:.45em .8em;font-size:.8125rem}"
+    },
+    {
+      "name": "Games Primary Button",
+      "kind": "button",
+      "refersTo": "button-games-primary",
+      "description": "Botón primario en modo Juegos: oro, cuadrado, con bisel de píxel.",
+      "html": "<button class=\"ds-gbtn\">Ver los mods</button>",
+      "css": ":host{--accent:#f2c94c;--accent-ink:#0a1230}.ds-gbtn{display:inline-flex;align-items:center;min-height:42px;padding:.6em 1em;border:1.5px solid var(--accent);border-radius:0;background:var(--accent);color:var(--accent-ink);font:400 .875rem/1.1 \"DotGothic16\",ui-monospace,monospace;letter-spacing:.02em;box-shadow:inset -4px -4px 0 0 color-mix(in srgb,#000 30%,transparent);cursor:pointer;transition:transform 120ms steps(2)}.ds-gbtn:hover{transform:translateY(-1px)}.ds-gbtn:active{transform:translateY(0)}.ds-gbtn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}"
+    },
+    {
+      "name": "Compartimento",
+      "kind": "card",
+      "refersTo": "cell",
+      "description": "Plato de esmalte con filete fino; unidad del bento.",
+      "html": "<a class=\"ds-cell\" href=\"#\"><h3>LinkedIn</h3><p>in/seochoar</p></a>",
+      "css": ":host{--ground:#eef3f9;--dot:#cbdaee;--porcelain:#fff;--rim:#1d3a78;--rim-soft:#c3d4ec;--ink:#13254d;--ink-2:#3b5282;--field:#1d3a78;--field-ink:#f4f8fe;--field-ink-2:#c9d8f1;--wave:#2b4b8e;--sky:#a9d4ee;--accent:#c8432b;--focus:#c8432b;--radius:10px;--radius-sm:6px;--rim-w:1.5px;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-mono:\"JetBrains Mono\",ui-monospace,\"Cascadia Code\",monospace;--font-body:\"Zen Kaku Gothic New\",system-ui,sans-serif;font-family:var(--font-body);color:var(--ink)}.ds-cell{display:block;position:relative;background:var(--porcelain);border:var(--rim-w) solid var(--rim-soft);border-radius:var(--radius);padding:clamp(16px,1.8vw,24px);color:var(--ink);text-decoration:none;transition:border-color 200ms}.ds-cell:hover{border-color:var(--rim)}.ds-cell:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.ds-cell h3{font:700 1.25rem/1.12 var(--font-mono);letter-spacing:-.03em;margin:0 0 6px}.ds-cell p{margin:0;font:500 .8125rem/1.4 var(--font-mono);color:var(--ink-2)}"
+    },
+    {
+      "name": "Tarjeta de proyecto (fila)",
+      "kind": "card",
+      "refersTo": "project-card",
+      "description": "La captura es el botón de galería con contador; barra de texto corta.",
+      "html": "<article class=\"ds-pj\"><button class=\"ds-pj__shot\" type=\"button\" aria-label=\"Ver 4 pantallas de Kenwa\"><span class=\"ds-pj__img\"></span><span class=\"ds-pj__count\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"14\" height=\"12\" rx=\"1\"/><path d=\"M7 21h14V9\"/></svg>4</span></button><div class=\"ds-pj__body\"><h4>Kenwa</h4><p class=\"ds-pj__meta\">Web · Astro · Supabase</p><p class=\"ds-pj__desc\">Aplicación web con demo pública.</p><a href=\"#\">Visitar</a></div></article>",
+      "css": ":host{--ground:#eef3f9;--dot:#cbdaee;--porcelain:#fff;--rim:#1d3a78;--rim-soft:#c3d4ec;--ink:#13254d;--ink-2:#3b5282;--field:#1d3a78;--field-ink:#f4f8fe;--field-ink-2:#c9d8f1;--wave:#2b4b8e;--sky:#a9d4ee;--accent:#c8432b;--focus:#c8432b;--radius:10px;--radius-sm:6px;--rim-w:1.5px;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-mono:\"JetBrains Mono\",ui-monospace,\"Cascadia Code\",monospace;--font-body:\"Zen Kaku Gothic New\",system-ui,sans-serif;font-family:var(--font-body);color:var(--ink)}.ds-pj{display:flex;gap:14px;padding:8px;background:var(--porcelain);border:var(--rim-w) solid var(--rim-soft);border-radius:var(--radius);transition:border-color 200ms}.ds-pj:hover{border-color:var(--rim)}.ds-pj__shot{position:relative;flex:0 0 46%;aspect-ratio:16/10;padding:0;border:1px solid var(--rim-soft);border-radius:6px;overflow:hidden;background:var(--ground);cursor:zoom-in}.ds-pj__shot:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.ds-pj__img{position:absolute;inset:0;background:linear-gradient(160deg,#dbe6f5,#a9c1e4);transition:transform 600ms var(--ease-out)}.ds-pj:hover .ds-pj__img{transform:scale(1.04)}.ds-pj__count{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:5px;font:600 .75rem/1 var(--font-mono);padding:.4em .55em;border-radius:4px;background:var(--ink);color:var(--porcelain);transform:translateY(4px);opacity:.88;transition:transform 250ms var(--ease-out),opacity 250ms}.ds-pj__count svg{width:13px;height:13px}.ds-pj:hover .ds-pj__count{transform:none;opacity:1}.ds-pj__body{display:flex;flex-direction:column;gap:6px;padding:6px 6px 4px;min-width:0}.ds-pj h4{font:700 1.05rem/1.2 var(--font-mono);letter-spacing:-.02em;margin:0}.ds-pj__meta{margin:0;font:500 .75rem/1.5 var(--font-mono);color:var(--rim)}.ds-pj__desc{margin:0;font-size:.875rem;color:var(--ink-2)}.ds-pj a{font:600 .8125rem/1 var(--font-mono);color:var(--ink);text-decoration:none;margin-top:auto}.ds-pj a:hover{color:var(--rim);text-decoration:underline}"
+    },
+    {
+      "name": "Campo cobalto con ola",
+      "kind": "card",
+      "refersTo": "cell-field",
+      "description": "Compartimento para lo más valioso: cobalto entero con trama seigaiha.",
+      "html": "<article class=\"ds-field\"><span class=\"ds-seal\"><i></i>En producción · Clínica OHI</span><h3>Hokoku y BloodShot</h3><p>Datos clínicos, administrativos y banco de sangre en un mismo sistema.</p></article>",
+      "css": ":host{--ground:#eef3f9;--dot:#cbdaee;--porcelain:#fff;--rim:#1d3a78;--rim-soft:#c3d4ec;--ink:#13254d;--ink-2:#3b5282;--field:#1d3a78;--field-ink:#f4f8fe;--field-ink-2:#c9d8f1;--wave:#2b4b8e;--sky:#a9d4ee;--accent:#c8432b;--focus:#c8432b;--radius:10px;--radius-sm:6px;--rim-w:1.5px;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-mono:\"JetBrains Mono\",ui-monospace,\"Cascadia Code\",monospace;--font-body:\"Zen Kaku Gothic New\",system-ui,sans-serif;font-family:var(--font-body);color:var(--ink)}.ds-field{display:grid;gap:10px;justify-items:start;background-color:var(--field);background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%232b4b8e' stroke-width='1.6'%3E%3Cpath d='M0 28a28 28 0 0 1 56 0M8 28a20 20 0 0 1 40 0M16 28a12 12 0 0 1 24 0M-28 14a28 28 0 0 1 56 0M-20 14a20 20 0 0 1 40 0M-12 14a12 12 0 0 1 24 0M28 14a28 28 0 0 1 56 0M36 14a20 20 0 0 1 40 0M44 14a12 12 0 0 1 24 0'/%3E%3C/g%3E%3C/svg%3E\");background-size:56px 28px;color:var(--field-ink);border:var(--rim-w) solid var(--field);border-radius:var(--radius);padding:clamp(16px,1.8vw,24px)}.ds-field h3{font:700 1.75rem/1.12 var(--font-mono);letter-spacing:-.03em;margin:0}.ds-field p{margin:0;font-size:.9375rem;color:var(--field-ink-2)}.ds-seal{display:inline-flex;align-items:center;gap:.45em;font:600 .75rem/1 var(--font-mono);padding:.4em .6em;border-radius:4px;background:var(--field-ink);color:var(--field);border:1px solid var(--field-ink)}.ds-seal i{width:.55em;height:.55em;border-radius:50%;background:var(--accent)}"
+    },
+    {
+      "name": "Sello en vivo",
+      "kind": "chip",
+      "refersTo": "seal",
+      "description": "Insignia de estado; el punto bermellón solo para lo vivo o actual.",
+      "html": "<span class=\"ds-seal ds-seal--live\">Actual</span> <span class=\"ds-seal\">Nuevo</span>",
+      "css": ":host{--ground:#eef3f9;--dot:#cbdaee;--porcelain:#fff;--rim:#1d3a78;--rim-soft:#c3d4ec;--ink:#13254d;--ink-2:#3b5282;--field:#1d3a78;--field-ink:#f4f8fe;--field-ink-2:#c9d8f1;--wave:#2b4b8e;--sky:#a9d4ee;--accent:#c8432b;--focus:#c8432b;--radius:10px;--radius-sm:6px;--rim-w:1.5px;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-mono:\"JetBrains Mono\",ui-monospace,\"Cascadia Code\",monospace;--font-body:\"Zen Kaku Gothic New\",system-ui,sans-serif;font-family:var(--font-body);color:var(--ink)}.ds-seal{display:inline-flex;align-items:center;gap:.45em;font:600 .75rem/1 var(--font-mono);padding:.4em .6em;border-radius:4px;background:var(--porcelain);color:var(--ink);border:1px solid var(--rim)}.ds-seal--live::before{content:\"\";width:.55em;height:.55em;border-radius:50%;background:var(--accent)}"
+    },
+    {
+      "name": "Chip de tecnología",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Etiqueta informativa de stack, con icono de la tecnología cuando existe.",
+      "html": "<ul class=\"ds-chips\"><li class=\"ds-chip\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"2.2\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" d=\"M12 7c5 0 9 2.2 9 5s-4 5-9 5-9-2.2-9-5 4-5 9-5z\"/></svg>React</li><li class=\"ds-chip\">Python</li><li class=\"ds-chip\">SQL</li></ul>",
+      "css": ":host{--ground:#eef3f9;--dot:#cbdaee;--porcelain:#fff;--rim:#1d3a78;--rim-soft:#c3d4ec;--ink:#13254d;--ink-2:#3b5282;--field:#1d3a78;--field-ink:#f4f8fe;--field-ink-2:#c9d8f1;--wave:#2b4b8e;--sky:#a9d4ee;--accent:#c8432b;--focus:#c8432b;--radius:10px;--radius-sm:6px;--rim-w:1.5px;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-mono:\"JetBrains Mono\",ui-monospace,\"Cascadia Code\",monospace;--font-body:\"Zen Kaku Gothic New\",system-ui,sans-serif;font-family:var(--font-body);color:var(--ink)}.ds-chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}.ds-chip{display:inline-flex;align-items:center;gap:.4em;font:500 .75rem/1 var(--font-mono);padding:.45em .6em;border-radius:4px;border:1px solid var(--rim-soft);color:var(--ink);background:var(--porcelain)}.ds-chip svg{width:14px;height:14px;fill:currentColor}"
+    },
+    {
+      "name": "Prompt del lema",
+      "kind": "custom",
+      "refersTo": "meta",
+      "description": "Línea de terminal con el lema y cursor de bloque que parpadea.",
+      "html": "<p class=\"ds-prompt\"><span class=\"ds-prompt__sign\" aria-hidden=\"true\">&gt;</span>si puedes imaginarlo, puedes programarlo<span class=\"ds-prompt__caret\" aria-hidden=\"true\"></span></p>",
+      "css": ":host{--ground:#eef3f9;--dot:#cbdaee;--porcelain:#fff;--rim:#1d3a78;--rim-soft:#c3d4ec;--ink:#13254d;--ink-2:#3b5282;--field:#1d3a78;--field-ink:#f4f8fe;--field-ink-2:#c9d8f1;--wave:#2b4b8e;--sky:#a9d4ee;--accent:#c8432b;--focus:#c8432b;--radius:10px;--radius-sm:6px;--rim-w:1.5px;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-mono:\"JetBrains Mono\",ui-monospace,\"Cascadia Code\",monospace;--font-body:\"Zen Kaku Gothic New\",system-ui,sans-serif;font-family:var(--font-body);color:var(--ink)}.ds-prompt{margin:0;font:500 .8125rem/1.5 var(--font-mono);color:var(--rim)}.ds-prompt__sign{color:var(--accent);margin-right:.4em}.ds-prompt__caret{display:inline-block;width:.55em;height:1.05em;margin-left:2px;vertical-align:-.18em;background:var(--rim)}@media (prefers-reduced-motion:no-preference){.ds-prompt__caret{animation:ds-caret 1.1s steps(1) infinite}}@keyframes ds-caret{50%{opacity:0}}"
+    },
+    {
+      "name": "Switch de modo",
+      "kind": "nav",
+      "refersTo": "mode-switch",
+      "description": "Conmutador Web / Juegos con pulgar deslizante.",
+      "html": "<div class=\"ds-switch\" role=\"group\" aria-label=\"Modo\"><span class=\"ds-thumb\"></span><button aria-pressed=\"true\">Web</button><button aria-pressed=\"false\">Juegos</button></div>",
+      "css": ":host{--ground:#eef3f9;--dot:#cbdaee;--porcelain:#fff;--rim:#1d3a78;--rim-soft:#c3d4ec;--ink:#13254d;--ink-2:#3b5282;--field:#1d3a78;--field-ink:#f4f8fe;--field-ink-2:#c9d8f1;--wave:#2b4b8e;--sky:#a9d4ee;--accent:#c8432b;--focus:#c8432b;--radius:10px;--radius-sm:6px;--rim-w:1.5px;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-mono:\"JetBrains Mono\",ui-monospace,\"Cascadia Code\",monospace;--font-body:\"Zen Kaku Gothic New\",system-ui,sans-serif;font-family:var(--font-body);color:var(--ink)}.ds-switch{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:8px;background:var(--porcelain);border:1.5px solid var(--rim)}.ds-switch button{position:relative;z-index:1;min-height:36px;padding:0 12px;border:0;border-radius:5px;background:transparent;color:var(--ink-2);font:600 .8125rem/1 var(--font-mono);cursor:pointer;transition:color 200ms}.ds-switch button:hover{color:var(--ink)}.ds-switch button[aria-pressed=\"true\"]{color:var(--porcelain)}.ds-switch button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.ds-thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:5px;background:var(--rim);transition:transform 420ms var(--ease-out)}"
+    },
+    {
+      "name": "Navegación",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Anclas mono con la sección activa como pestaña subrayada.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Trayectoria</a><a href=\"#\" aria-current=\"true\">Proyectos</a><a href=\"#\">Contacto</a></nav>",
+      "css": ":host{--ground:#eef3f9;--dot:#cbdaee;--porcelain:#fff;--rim:#1d3a78;--rim-soft:#c3d4ec;--ink:#13254d;--ink-2:#3b5282;--field:#1d3a78;--field-ink:#f4f8fe;--field-ink-2:#c9d8f1;--wave:#2b4b8e;--sky:#a9d4ee;--accent:#c8432b;--focus:#c8432b;--radius:10px;--radius-sm:6px;--rim-w:1.5px;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-mono:\"JetBrains Mono\",ui-monospace,\"Cascadia Code\",monospace;--font-body:\"Zen Kaku Gothic New\",system-ui,sans-serif;font-family:var(--font-body);color:var(--ink)}.ds-nav{display:flex;gap:4px}.ds-nav a{padding:.5em .75em;border-radius:var(--radius-sm);text-decoration:none;font:500 .875rem/1.2 var(--font-mono);color:var(--ink-2);transition:color 160ms,background-color 160ms}.ds-nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--rim) 8%,transparent)}.ds-nav a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.ds-nav a[aria-current=\"true\"]{color:var(--ink);background:var(--porcelain);box-shadow:inset 0 -2px 0 var(--rim);border-radius:var(--radius-sm) var(--radius-sm) 0 0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Porcelana azul",
+    "overview": "La página es una caja bento de porcelana sometsuke escrita con voz de terminal: compartimentos blancos de esmalte con un único filete fino azul pastel, apoyados sobre un fondo azul porcelana punteado, y rotulados en JetBrains Mono. El tamaño de cada compartimento dice cuánto vale lo que contiene; lo más valioso (los sistemas en producción de la clínica OHI, el contacto) se pinta entero en cobalto, a veces con la trama de ondas seigaiha. El trabajo real (capturas, nombres de sistemas, el stack) llena los compartimentos; el adorno se queda en el filete, la trama, el punteado y el cursor que parpadea.\n\nEl modo Juegos es la misma caja metida en el horno de noche: cobalto nocturno, paneles de píxel con borde escalonado y filete interior discontinuo, DotGothic16 en titulares, turquesa y oro sacados de las propias texturas del resource pack. Los tokens se llaman igual en ambos modos; solo cambian sus valores bajo `html[data-mode=\"games\"]`, así que cada componente se escribe una vez. El cambio entre mundos ocurre bajo una cubierta de azulejos que se extiende desde el switch.\n\nSe rechaza la cuadrícula uniforme de tarjetas blancas con eyebrow e icono de plantilla dev, las píldoras, las sombras difusas, la caligrafía o kanji decorativos y cualquier insinuación de afiliación a Mojang/Microsoft.",
+    "keyCharacteristics": [
+      "Bento de 12 columnas con compartimentos de tamaño desigual según valor, también dentro del hero.",
+      "Filete único de 1.5px `rim-soft` que se oscurece a `rim` al pasar el cursor; el filete interior doble solo existe en Juegos.",
+      "Esquinas de cerámica pequeñas (10px, 6px, 4px); ninguna píldora.",
+      "JetBrains Mono para titulares y toda la interfaz; Zen Kaku Gothic New solo para el texto corrido.",
+      "Campos cobalto enteros para lo más valioso; trama de ondas como pincelada.",
+      "Profundidad solo por solapamiento (capturas que se montan), nunca sombra difusa.",
+      "Dos mundos con un solo juego de nombres de token; Juegos en píxel, sin radios."
+    ],
+    "rules": [
+      {
+        "name": "The Iroe Rule",
+        "body": "El bermellón (#c8432b) marca solo lo vivo, lo actual o lo enfocado; si un elemento rojo no indica estado, sobra. En Juegos el oro (#f2c94c) ocupa el mismo puesto y además rellena el botón primario y las cifras.",
+        "section": "colors"
+      },
+      {
+        "name": "The Same Names Rule",
+        "body": "Ningún componente lee un color de modo directamente: escribe `var(--rim)`, `var(--porcelain)`, etc., y el modo Juegos solo redefine esos tokens.",
+        "section": "colors"
+      },
+      {
+        "name": "The Overlap Rule",
+        "body": "Si algo necesita elevarse, se monta sobre otro objeto o se enmarca con filete; nunca flota sobre una sombra borrosa.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** componer toda sección en `.bento` de 12 columnas y dar más columnas a lo que más vale, también dentro del hero.",
+      "**Do** usar un único borde de 1.5px `rim-soft` en todo compartimento de Web y oscurecerlo a `rim` solo en hover de lo clicable.",
+      "**Do** escribir titulares, botones, navegación, etiquetas y metadatos en JetBrains Mono, y reservar Zen Kaku Gothic New para los párrafos.",
+      "**Do** mantener los radios en 10px, 6px y 4px en Web.",
+      "**Do** escribir componentes solo con tokens de rol (`--rim`, `--porcelain`, `--ink-2`, `--accent`) para que el modo Juegos funcione sin reglas propias.",
+      "**Do** reservar el bermellón #c8432b a lo vivo, lo actual, el foco y la confirmación.",
+      "**Do** usar texto secundario `ink-2` (#3b5282) o `field-ink-2` (#c9d8f1), nunca tinta con opacidad.",
+      "**Do** hacer de la captura el botón de la galería, con su contador de imágenes.",
+      "**Do** dejar el contenido visible sin JS y condicionar todo movimiento a `prefers-reduced-motion: no-preference`.",
+      "**Do** en Juegos, poner radio 0 y mover en `steps()`."
+    ],
+    "donts": [
+      "**Don't** usar píldoras (999px) ni radios mayores de 10px en Web.",
+      "**Don't** volver a una serif de display ni al doble filete en Web.",
+      "**Don't** usar kanji ni texto japonés; la identidad japonesa es solo estética (porcelana, seigaiha, gótica japonesa).",
+      "**Don't** usar sombras difusas; la profundidad es filete y solapamiento.",
+      "**Don't** poner eyebrows ni kickers encima de los títulos; los metadatos (plataforma, tipo de mod) van debajo del título y lo único permitido encima es un `.seal` de estado real (\"En producción\", \"Nuevo\", \"Actual\").",
+      "**Don't** inventar cifras, testimonios, años o clientes; los hechos numéricos solo salen de los datos del proyecto.",
+      "**Don't** usar logos, fuentes oficiales ni nombres que insinúen afiliación con Mojang/Microsoft.",
+      "**Don't** usar el bermellón como decoración ni el oro de Juegos en el modo Web."
+    ]
+  }
+}

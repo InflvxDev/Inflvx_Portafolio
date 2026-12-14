@@ -1,51 +1,36 @@
+// end: null significa que el puesto sigue vigente ("Presente").
+// projectId enlaza cada logro con su proyecto en la sección de proyectos.
 export const experience = [
   {
-    company: "ORGANIZACION HUMANA INTEGRAL (OHI)",
-    position: "Ingeniero de datos - Desarrollador",
-    period: {
-      start: {
-        year: 2025,
-        month: "Marzo",
-      },
-      end: {
-        year: 2026,
-        month: "Actual",
-      },
-    },
+    company: "Organización Humana Integral (OHI)",
+    position: "Ingeniero de datos y desarrollador",
+    start: { year: 2025, month: "marzo" },
+    end: null,
     description:
-      "Desarrollo aplicaciones web para centralizar y automatizar procesos críticos de la clínica. Transformo sistemas manuales en soluciones digitales que mejoran la eficiencia operativa y gestión de datos médicos.",
+      "Desarrollo aplicaciones web para centralizar y automatizar procesos críticos de la clínica: convierto procesos manuales en sistemas que mejoran la operación y la gestión de datos médicos.",
     technologies: ["Astro", "React", "Next.js", "Flutter", "SQL Server", "PostgreSQL", "Python", "Node.js"],
     tools: ["VS Code + Copilot", "Git", "Supabase", "Excel", "Otros LLM"],
     achievements: [
-      "Desarrollé HOKOKU un aplicativo web para centralizar la recolección de datos administrativos, eliminando procesos manuales en Excel",
-      "Creé BLOODSHOT para la gestión del banco de sangre y el servicio transfusional, mejorando la trazabilidad y el control de inventarios",
-      "Elabore JKANSHI un centro de monitoreo para las automatizaciones de procesos con Python/PM2 para optimizar tareas repetitivas y envios de reportes diarios",
-      "Desarrollé KENWA, un aplicativo móvil prototipo para el control del tiempo y la mejora de la salud mental de los trabajadores, como parte de un concurso de salud y bienestar en el trabajo",
-      "Realicé un chatbot prototipo usando Selenium y Python para automatizar la consulta y el recordatorio de citas para los pacientes de la clínica",
+      { projectId: "hokoku", text: "Desarrollé Hokoku, un aplicativo web que centraliza la recolección de datos administrativos y eliminó procesos manuales en Excel." },
+      { projectId: "bloodshot", text: "Creé BloodShot para el banco de sangre y el servicio transfusional, con mejor trazabilidad y control de inventarios." },
+      { projectId: "jkanshi", text: "Elaboré JKanshi, un centro de monitoreo de las automatizaciones con Python y PM2 que optimiza tareas repetitivas y el envío de reportes diarios." },
+      { projectId: "kenwa", text: "Desarrollé Kenwa, un prototipo móvil para el control del tiempo y la salud mental de los trabajadores, para un concurso de bienestar laboral." },
+      { projectId: "selenium", text: "Hice un chatbot prototipo con Selenium y Python para consultar y recordar citas a los pacientes de la clínica." },
     ],
   },
   {
-    company: "Servicio Nacional de Aprendizaje (SENA) - Tecnoparque",
-    position: "Desarrollador Móvil",
-    period: {
-      start: {
-        year: 2023,
-        month: "Junio",
-      },
-      end: {
-        year: 2023,
-        month: "Diciembre",
-      },
-    },
+    company: "SENA Tecnoparque",
+    position: "Desarrollador móvil",
+    start: { year: 2023, month: "junio" },
+    end: { year: 2023, month: "diciembre" },
     description:
-      "Ejecuté un proyecto de grado mediante el convenio de la universidad (UPC) en conjunto con el SENA, para implementar un aplicativo móvil para la gestión de la trazabilidad del café",
-    technologies: ["Flutter", "IsarDB", "PostgreSQL", "Dart"],
-    tools: ["VS Code + Copilot", "Git", "Supabase", "Android Studio",],
+      "Proyecto de grado en convenio entre la universidad (UPC) y el SENA: un aplicativo móvil para la trazabilidad del café.",
+    technologies: ["Flutter", "Dart", "IsarDB", "PostgreSQL"],
+    tools: ["VS Code + Copilot", "Git", "Supabase", "Android Studio"],
     achievements: [
-      "Participé en el desarrollo de un prototipo funcional de aplicación móvil orientado a la gestión de la trazabilidad del café, diseñado para fortalecer los procesos operativos de la Asociación de Mujeres Cafeteras de Valledupar (ASMUYCAVA)",
-      "Presenté el prototipo en una feria tecnológica del SENA, socializando su propuesta de valor, alcance funcional y aporte a la transformación digital de procesos productivos del sector cafetero",
-      "Expuse el proyecto en una feria de software de la universidad como ponente y proyecto de grado, comunicando su impacto, enfoque técnico y aplicabilidad en contextos reales",
+      { projectId: "asmuycava", text: "Participé en el prototipo funcional de la app de trazabilidad del café para la Asociación de Mujeres Cafeteras de Valledupar (ASMUYCAVA)." },
+      { text: "Presenté el prototipo en una feria tecnológica del SENA, explicando su propuesta de valor y su alcance." },
+      { text: "Expuse el proyecto como ponente en la feria de software de la universidad, como proyecto de grado." },
     ],
   },
-
 ];

@@ -1,0 +1,28 @@
+---
+import { learning } from '../data/games.js';
+---
+
+<section id="aprendiendo" class="section only-games" aria-labelledby="aprendiendo-title">
+  <h2 id="aprendiendo-title" class="section__title">Aprendiendo</h2>
+  <p class="section__lead">Lo que cada mod me ha obligado a aprender.</p>
+  <ol class="bento quests" role="list">
+    {learning.map((l) => (
+      <li class="cell quest rise">
+        <h3>{l.title}</h3>
+        <p>{l.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .section { padding-top: clamp(64px, 8vw, 112px); }
+  .section__title { font-size: clamp(2.25rem, 4vw, 3.5rem); margin-bottom: 12px; }
+  .section__lead { color: var(--ink-2); max-width: 62ch; margin-bottom: clamp(20px, 2.5vw, 32px); }
+  .quests { list-style: none; padding: 0; margin: 0; }
+  .quest { grid-column: span 3; display: grid; gap: 10px; align-content: start; }
+  .quest h3 { font-size: 1.3rem; }
+  .quest p { color: var(--ink-2); font-size: 0.975rem; }
+  @media (max-width: 1100px) { .quest { grid-column: span 6; } }
+  @media (max-width: 900px) { .quest { grid-column: span 3; } }
+</style>

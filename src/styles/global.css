@@ -1,83 +1,241 @@
 @import "tailwindcss";
 
-body {
-  font-family: 'Inter Variable', 'Inter', sans-serif;
-}
+/* ───────────── Fuentes (autoalojadas, OFL) ───────────── */
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap; src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap; src: url("/fonts/jetbrains-mono-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Zen Kaku Gothic New"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/zen-kaku-gothic-new-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Zen Kaku Gothic New"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/zen-kaku-gothic-new-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Zen Kaku Gothic New"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/zen-kaku-gothic-new-500-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Zen Kaku Gothic New"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/zen-kaku-gothic-new-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "DotGothic16"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/dotgothic16-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "DotGothic16"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/dotgothic16-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
 
+/* ───────────── Tokens ─────────────
+   Web: porcelana azul y blanca (sometsuke).
+   Juegos: la misma caja de noche, en píxel. */
 :root {
-  --background: #eef2f6;
-  --foreground: #003365;
-  --primary: #06b6d4;
-  --secondary: #9b4d31;
-  --card-bg: #ffffff;
+  --ground: #eef3f9;
+  --dot: #cbdaee;
+  --porcelain: #ffffff;
+  --rim: #1d3a78;
+  --rim-soft: #c3d4ec;
+  --ink: #13254d;
+  --ink-2: #3b5282;
+  --field: #1d3a78;
+  --field-deep: #12285a;
+  --field-ink: #f4f8fe;
+  --field-ink-2: #c9d8f1;
+  --wave: #2b4b8e;
+  --sky: #a9d4ee;
+  --accent: #c8432b;
+  --accent-ink: #ffffff;
+  --focus: #c8432b;
+
+  --font-display: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+  --font-body: "Zen Kaku Gothic New", system-ui, sans-serif;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --rim-w: 1.5px;
+  --gap: clamp(10px, 1.2vw, 16px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
 }
 
-/* Mapeo a Tailwind */
+html[data-mode="games"] {
+  --ground: #0a1230;
+  --dot: #18265a;
+  --porcelain: #111d45;
+  --rim: #5d86e8;
+  --rim-soft: #2a3d7c;
+  --ink: #eaf1ff;
+  --ink-2: #b4c6ec;
+  --field: #1a3486;
+  --field-deep: #0e1d52;
+  --field-ink: #f4f8ff;
+  --field-ink-2: #c3d3f5;
+  --wave: #2a47a3;
+  --sky: #45d1b6;
+  --accent: #f2c94c;
+  --accent-ink: #0a1230;
+  --focus: #f2c94c;
+  --font-display: "DotGothic16", ui-monospace, monospace;
+  --radius: 0px;
+  --radius-sm: 0px;
+  color-scheme: dark;
+}
+
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
 }
 
-/* Bento Grid Base Styles */
-.bento-grid {
-  display: grid;
-  gap: 1rem;
-  padding: 1rem;
+/* ───────────── Base ───────────── */
+html { scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--ground);
+  background-image: radial-gradient(var(--dot) 1.4px, transparent 1.6px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
 }
+html[data-mode="games"] body { background-size: 16px 16px; background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px); }
+::selection { background: var(--sky); color: #0a1230; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+html[data-mode="games"] :focus-visible { border-radius: 0; }
+.cell--field :focus-visible { outline-color: var(--field-ink); }
+img { max-width: 100%; display: block; }
+html:has(dialog[open]) { overflow: hidden; }
+a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1.5px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+html[data-mode="games"] :is(h1, h2, h3) { font-weight: 400; letter-spacing: 0; line-height: 1.15; }
+p { margin: 0; text-wrap: pretty; }
+.tabular { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
-.bento-box {
-  background: var(--card-bg);
-  border: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
-  border-radius: 1.25rem;
-  padding: 1.25rem;
-  transition: all 0.3s ease;
+/* Cada modo enseña solo su contenido. Sin JS no hay data-mode: se ve Web. */
+html[data-mode="games"] .only-web { display: none !important; }
+html:not([data-mode="games"]) .only-games { display: none !important; }
+
+.page { max-width: 1320px; margin: 0 auto; padding: 0 clamp(14px, 3vw, 32px) 40px; }
+
+/* ───────────── Compartimento ─────────────
+   Web: porcelana con borde cobalto y un segundo filete fino por dentro.
+   Juegos: panel de píxel con esquinas escalonadas. */
+.cell {
+  position: relative;
+  background: var(--porcelain);
+  border: var(--rim-w) solid var(--rim-soft);
+  border-radius: var(--radius);
+  padding: clamp(16px, 1.8vw, 24px);
+  min-width: 0;
+  transition: border-color 200ms, transform 300ms var(--ease-out);
 }
-
-.bento-box:hover {
-  border-color: color-mix(in srgb, var(--primary) 40%, transparent);
-  box-shadow: 0 8px 30px color-mix(in srgb, var(--foreground) 8%, transparent);
+a.cell:hover, .cell--lift:hover { border-color: var(--rim); }
+.cell::before {
+  content: "";
+  display: none;
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--rim-soft);
+  border-radius: calc(var(--radius) - 7px);
+  pointer-events: none;
 }
-
-/* Subtle accent for special boxes */
-.bento-accent {
-  background: color-mix(in srgb, var(--primary) 8%, var(--card-bg));
+.cell--field { background: var(--field); color: var(--field-ink); border-color: var(--field); }
+.cell--field::before { border-color: color-mix(in srgb, var(--field-ink) 22%, transparent); }
+.cell--wave {
+  background-color: var(--field);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%232b4b8e' stroke-width='1.6'%3E%3Cpath d='M0 28a28 28 0 0 1 56 0M8 28a20 20 0 0 1 40 0M16 28a12 12 0 0 1 24 0M-28 14a28 28 0 0 1 56 0M-20 14a20 20 0 0 1 40 0M-12 14a12 12 0 0 1 24 0M28 14a28 28 0 0 1 56 0M36 14a20 20 0 0 1 40 0M44 14a12 12 0 0 1 24 0'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 28px;
 }
+.cell--ghost { background: transparent; border-style: dashed; border-color: var(--rim-soft); }
+.cell--ghost::before { display: none; }
 
-.bento-highlight {
-  background: color-mix(in srgb, var(--foreground) 4%, var(--card-bg));
+html[data-mode="games"] .cell {
+  border: none;
+  box-shadow:
+    0 -4px 0 0 var(--rim), 0 4px 0 0 var(--rim),
+    -4px 0 0 0 var(--rim), 4px 0 0 0 var(--rim);
+  margin: 4px;
 }
+html[data-mode="games"] .cell::before { display: block; inset: 4px; border-style: dashed; border-radius: 0; border-color: var(--rim-soft); }
+html[data-mode="games"] .cell--field { box-shadow: 0 -4px 0 0 var(--sky), 0 4px 0 0 var(--sky), -4px 0 0 0 var(--sky), 4px 0 0 0 var(--sky); }
+html[data-mode="games"] .cell--wave {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cpath fill='%2321409a' d='M-22 16h4v4h-4zM-18 8h4v4h-4zM-14 4h4v4h-4zM-10 4h4v4h-4zM-6 4h4v4h-4zM-2 0h4v4h-4zM2 4h4v4h-4zM6 4h4v4h-4zM10 4h4v4h-4zM14 8h4v4h-4zM18 16h4v4h-4zM-15 16h4v4h-4zM-11 12h4v4h-4zM-7 8h4v4h-4zM-3 8h4v4h-4zM1 8h4v4h-4zM5 12h4v4h-4zM9 12h4v4h-4zM13 24h4v4h-4zM-8 20h4v4h-4zM-4 16h4v4h-4zM0 16h4v4h-4zM4 20h4v4h-4zM2 4h4v4h-4zM6 -4h4v4h-4zM10 -8h4v4h-4zM14 -8h4v4h-4zM18 -8h4v4h-4zM22 -12h4v4h-4zM26 -8h4v4h-4zM30 -8h4v4h-4zM34 -8h4v4h-4zM38 -4h4v4h-4zM42 4h4v4h-4zM9 4h4v4h-4zM13 0h4v4h-4zM17 -4h4v4h-4zM21 -4h4v4h-4zM25 -4h4v4h-4zM29 0h4v4h-4zM33 0h4v4h-4zM37 12h4v4h-4zM16 8h4v4h-4zM20 4h4v4h-4zM24 4h4v4h-4zM28 8h4v4h-4zM26 16h4v4h-4zM30 8h4v4h-4zM34 4h4v4h-4zM38 4h4v4h-4zM42 4h4v4h-4zM46 0h4v4h-4zM50 4h4v4h-4zM54 4h4v4h-4zM58 4h4v4h-4zM62 8h4v4h-4zM66 16h4v4h-4zM33 16h4v4h-4zM37 12h4v4h-4zM41 8h4v4h-4zM45 8h4v4h-4zM49 8h4v4h-4zM53 12h4v4h-4zM57 12h4v4h-4zM61 24h4v4h-4zM40 20h4v4h-4zM44 16h4v4h-4zM48 16h4v4h-4zM52 20h4v4h-4z'/%3E%3C/svg%3E");
+  background-size: 48px 24px;
+}
+html[data-mode="games"] .cell--ghost { box-shadow: none; outline: 3px dashed var(--rim-soft); outline-offset: -3px; }
 
-/* Animation utilities */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+/* ───────────── Bento ───────────── */
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
+html[data-mode="games"] .bento { gap: calc(var(--gap) + 4px); }
+@media (max-width: 900px) { .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .bento { grid-template-columns: minmax(0, 1fr); } .bento > * { grid-column: 1 / -1 !important; } }
+
+/* ───────────── Controles ───────────── */
+.btn {
+  --b: var(--ink);
+  display: inline-flex; align-items: center; gap: 0.55em;
+  min-height: 42px; padding: 0.6em 1em;
+  border: 1.5px solid var(--b); border-radius: var(--radius-sm);
+  background: var(--b); color: var(--porcelain);
+  font: 600 0.875rem/1.1 var(--font-mono);
+  text-decoration: none; cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 160ms, color 160ms;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn--ghost { background: transparent; color: var(--b); }
+.btn--ghost:hover { background: color-mix(in srgb, var(--b) 8%, transparent); }
+.btn--on-field { --b: var(--field-ink); color: var(--field); }
+.btn--on-field.btn--ghost { color: var(--field-ink); }
+.btn svg { width: 1.15em; height: 1.15em; flex: none; }
+.btn--small { min-height: 36px; padding: 0.45em 0.8em; font-size: 0.8125rem; }
+.btn[data-copied="true"] { --b: var(--accent); }
+html[data-mode="games"] .btn {
+  border-radius: 0; font-family: var(--font-display); font-weight: 400; letter-spacing: 0.02em;
+  box-shadow: inset -4px -4px 0 0 color-mix(in srgb, #000 30%, transparent);
+  transition: transform 120ms steps(2), background-color 120ms steps(2);
+}
+html[data-mode="games"] .btn:not(.btn--ghost) { --b: var(--accent); color: var(--accent-ink); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.chip {
+  display: inline-flex; align-items: center; gap: 0.4em;
+  font: 500 0.75rem/1 var(--font-mono);
+  padding: 0.45em 0.6em; border-radius: 4px;
+  border: 1px solid var(--rim-soft); color: var(--ink-2); background: var(--porcelain);
+}
+.cell--field .chip { border-color: color-mix(in srgb, var(--field-ink) 35%, transparent); color: var(--field-ink-2); background: transparent; }
+html[data-mode="games"] .chip { border-radius: 0; }
+
+.seal {
+  display: inline-flex; align-items: center; gap: 0.45em;
+  font: 600 0.75rem/1 var(--font-mono);
+  padding: 0.4em 0.6em; border-radius: 4px;
+  background: var(--porcelain); color: var(--ink); border: 1px solid var(--rim);
+}
+.seal--live::before { content: ""; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--accent); }
+.cell--field .seal { background: var(--field-ink); color: var(--field); border-color: var(--field-ink); }
+html[data-mode="games"] .seal { border-radius: 0; }
+html[data-mode="games"] .seal::before { border-radius: 0; }
+
+/* ───────────── Movimiento ─────────────
+   El contenido es visible por defecto. Solo con JS (html.js) y sin
+   reduced-motion los compartimentos entran "en orden de impresión":
+   primero el esmalte, luego el contenido. */
+@keyframes glaze-in {
+  from { clip-path: inset(100% 0 0 0 round var(--radius)); }
+  to { clip-path: inset(0 0 0 0 round var(--radius)); }
+}
+@keyframes ink-in {
+  from { transform: translateY(10px); }
+  to { transform: none; }
+}
+@keyframes rise-in {
+  from { transform: translateY(14px); }
+  to { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.js .print-in { animation: glaze-in 650ms var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 55ms); }
+  html.js .print-in > * { animation: ink-in 500ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 55ms + 200ms); }
+  @supports (animation-timeline: view()) {
+    html.js .rise { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
-.animate-in {
-  opacity: 0;
-}
-
-.animate-in.in-view {
-  animation: fadeInUp 0.6s ease-out forwards;
-}
+/* ───────────── Transición de modo: azulejos ───────────── */
+.tiles { position: fixed; inset: 0; z-index: 100; pointer-events: none; display: grid; }
+.tiles[hidden] { display: none; }
+.tile { transform: scale(0); background: var(--tile-bg, #1d3a78); }
+.tiles[data-to="web"] .tile { --tile-bg: #eef3f9; box-shadow: inset 0 0 0 3px #1d3a78; border-radius: 6px; }
+.tiles[data-to="games"] .tile { --tile-bg: #0a1230; box-shadow: inset 0 0 0 3px #45d1b6; }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-in,
-  .animate-in.in-view {
-    opacity: 1;
-    animation: none;
-  }
-}
-
-/* Scroll behavior */
-html {
-  scroll-behavior: smooth;
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
 }

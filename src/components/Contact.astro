@@ -1,0 +1,76 @@
+---
+import Icon from './Icon.astro';
+import { siteConfig } from '../data/site.config.js';
+
+const subject = encodeURIComponent('Hola Sebastian, vi tu portafolio');
+const year = new Date().getFullYear();
+---
+
+<section id="contacto" class="section" aria-labelledby="contacto-title">
+  <div class="bento">
+    <div class="cell cell--field cell--wave contact-main rise">
+      <h2 id="contacto-title">
+        <span class="only-web">¿Construimos algo?</span>
+        <span class="only-games">¿Jugamos a construir algo?</span>
+      </h2>
+      <p class="contact-main__lead">
+        <span class="only-web">¿Tienes una idea para web, escritorio o móvil?</span><span class="only-games">¿Tienes una idea para un mod o un juego?</span> Escríbeme por correo o por LinkedIn.
+      </p>
+      <p class="contact-main__email tabular">{siteConfig.email}</p>
+      <div class="contact-main__actions">
+        <button class="btn btn--on-field" type="button" data-copy-email={siteConfig.email}>
+          <Icon name="copy" /><span data-copy-label>Copiar correo</span>
+        </button>
+        <a class="btn btn--on-field btn--ghost" href={`mailto:${siteConfig.email}?subject=${subject}`}>
+          <Icon name="mail" />Abrir en mi correo
+        </a>
+      </div>
+      <p class="sr-only" aria-live="polite" data-copy-status></p>
+    </div>
+
+    <a class="cell channel rise" href={siteConfig.social.linkedin} target="_blank" rel="noopener">
+      <Icon name="linkedin" class="channel__icon" />
+      <span class="channel__name">LinkedIn</span>
+      <span class="channel__handle">in/seochoar</span>
+      <Icon name="arrow" class="channel__go" />
+      <span class="sr-only">(abre en otra pestaña)</span>
+    </a>
+    <a class="cell channel rise" href={siteConfig.social.github} target="_blank" rel="noopener">
+      <Icon name="github" class="channel__icon" />
+      <span class="channel__name">GitHub</span>
+      <span class="channel__handle">@{siteConfig.handle}</span>
+      <Icon name="arrow" class="channel__go" />
+      <span class="sr-only">(abre en otra pestaña)</span>
+    </a>
+  </div>
+
+  <footer class="foot">
+    <p>© {year} {siteConfig.name} · {siteConfig.handle}</p>
+    <p class="only-games">Minecraft es una marca de Mojang Studios. Estos mods son proyectos independientes, sin afiliación con Mojang ni Microsoft.</p>
+    <p class="only-web">Colombia · trabajo remoto</p>
+  </footer>
+</section>
+
+<style>
+  .section { padding-top: clamp(64px, 8vw, 112px); }
+  .contact-main { grid-column: span 8; grid-row: span 2; display: grid; gap: 14px; align-content: end; min-height: 280px; }
+  .contact-main h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
+  .contact-main__lead { color: var(--field-ink-2); max-width: 46ch; }
+  .contact-main__email { font: 600 clamp(1rem, 1.8vw, 1.3rem)/1.2 var(--font-mono); word-break: break-all; }
+  .contact-main__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .channel { grid-column: span 4; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 16px; align-items: center; align-content: center; text-decoration: none; transition: background-color 200ms; }
+  .channel:hover { background: color-mix(in srgb, var(--rim) 6%, var(--porcelain)); }
+  :global(.channel__icon) { grid-row: span 2; width: 32px; height: 32px; color: var(--rim); }
+  .channel__name { font: 700 1.25rem/1.1 var(--font-display); }
+  .channel__handle { color: var(--ink-2); font: 500 0.8125rem/1.4 var(--font-mono); }
+  :global(.channel__go) { position: absolute; top: 18px; right: 18px; width: 22px; height: 22px; color: var(--rim); transition: transform 200ms var(--ease-out); }
+  .channel:hover :global(.channel__go) { transform: translate(3px, -3px); }
+
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 32px 4px 8px; color: var(--ink-2); font-size: 0.9rem; }
+
+  @media (max-width: 900px) {
+    .contact-main { grid-column: span 6; grid-row: auto; min-height: 0; }
+    .channel { grid-column: span 3; }
+  }
+</style>
